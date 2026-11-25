@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-burgundy: #542536;
+  --color-burgundy-dark: #3D1926;
+  --color-gold: #B28A55;
+  --color-gold-text: #7A582C;
+  --color-ivory: #F2E8D8;
+  --color-parchment: #FAF5EC;
+  --color-linen: #E8DEC9;
+  --color-ink: #2C1D22;
+  --color-muted: #644E54;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F2E8D8;
+    color: #2C1D22;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid #542536;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.drop-cap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.75rem;
+  padding-top: 0.25rem;
+  color: #542536;
+  font-weight: 600;
+}

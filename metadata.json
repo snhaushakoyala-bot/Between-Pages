@@ -1,0 +1,6 @@
+{
+  "name": "Between Pages",
+  "description": "Between Pages is an independent book-discovery and reading-community platform. Every book takes you somewhere.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
