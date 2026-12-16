@@ -141,11 +141,11 @@ export const JournalPage: React.FC<JournalPageProps> = ({
             <p className="text-xs tracking-[0.18em] uppercase text-[#7A582C]">
               The Reading Journal
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#542536]">
-              Between the Lines
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#542536] [text-wrap:balance]">
+              Between the Lines: Reading Journal & Book Recommendations
             </h1>
             <p className="font-serif italic text-lg sm:text-xl text-[#644E54]">
-              Stories, thoughts and everything in between.
+              Stories, thoughts and everything in between for curious book lovers and readers.
             </p>
             <p className="pt-1 text-sm text-[#644E54]">
               Looking for longer reads?{' '}
@@ -159,9 +159,9 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                 }}
                 className="font-medium text-[#542536] underline decoration-[#B28A55] underline-offset-4 hover:text-[#3D1926]"
               >
-                Visit the Blog
+                Visit our Literary Blog
               </a>{' '}
-              for full-length essays on reading life.
+              for full-length essays and books for readers.
             </p>
           </div>
 

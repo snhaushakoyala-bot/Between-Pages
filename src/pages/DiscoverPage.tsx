@@ -66,12 +66,13 @@ export const DiscoverPage: React.FC<DiscoverPageProps> = ({
             <p className="text-xs tracking-[0.18em] uppercase text-[#7A582C]">
               Book Discovery
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#542536]">
-              Discover Your Next Book
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#542536] [text-wrap:balance]">
+              Discover the Best Books to Read Across Fiction & Moods
             </h1>
             <p className="text-base text-[#644E54] leading-relaxed">
-              Browse our curated shelves by genre, reading mood, or weekly editorial feature.
-              Select any cover for our full notes, quotes, and external reading references.
+              Browse curated book recommendations across fiction books, timeless classics, and
+              thoughtful non-fiction—tailored for readers seeking their next unforgettable story.
+              Select any cover for our full notes, quotes, and reading references.
             </p>
           </div>
         </div>

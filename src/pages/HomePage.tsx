@@ -56,12 +56,12 @@ export const HomePage: React.FC<HomePageProps> = ({
               Letters Between Pages
             </p>
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.12] text-[#542536] [text-wrap:balance]">
-              Every book takes you somewhere.
+              An Online Bookstore Where Every Book Takes You Somewhere.
             </h1>
             <p className="text-base sm:text-lg leading-relaxed text-[#2C1D22] max-w-xl">
-              An unhurried literary sanctuary for discovering stories by mood and genre,
-              lingering over weekly curated shelves, and sharing reading memories with a
-              welcoming community—never a storefront, always an invitation to read.
+              An unhurried online bookstore sanctuary for book lovers—discover the best books to
+              read by mood and genre, browse curated book recommendations, and share stories with a
+              welcoming reading community.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-5">
               <button

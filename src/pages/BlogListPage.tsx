@@ -57,11 +57,11 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onOpenPost }) => {
               Between Pages Blog
             </p>
             <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#542536] [text-wrap:balance]">
-              Long-Form Essays on Books & Reading Life
+              A Literary Blog for Book Lovers & Thoughtful Readers
             </h1>
             <p className="text-base sm:text-lg text-[#644E54] leading-relaxed">
-              Unhurried reflections on slow reading rituals, vintage bookstores, timeless classic
-              literature, and building warm reading circles.
+              Long-form essays exploring how to develop a reading habit, the lasting benefits of
+              reading books, the best fiction books to read, and building warm reading communities.
             </p>
           </div>
         </div>

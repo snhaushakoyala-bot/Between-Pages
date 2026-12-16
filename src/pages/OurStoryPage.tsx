@@ -15,7 +15,7 @@ export const OurStoryPage: React.FC<OurStoryPageProps> = ({ onNavigate }) => {
         <div className="max-w-4xl mx-auto px-4 sm:px-8 py-14 sm:py-20 space-y-5">
           <p className="text-xs tracking-[0.18em] uppercase text-[#7A582C]">Our Story</p>
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#542536] leading-tight [text-wrap:balance]">
-            Every story begins somewhere. So did ours.
+            Our Story: Building an Online Bookstore Around Stories
           </h1>
           <p className="font-serif italic text-xl text-[#644E54]">
             “Every book takes you somewhere.”
@@ -34,11 +34,11 @@ export const OurStoryPage: React.FC<OurStoryPageProps> = ({ onNavigate }) => {
             feeling, curiosity, and unhurried craft.
           </p>
           <p>
-            So we built an independent book-discovery and reading-community sanctuary—not an
-            online store, and never an algorithmic feed. Whether you are a student hunting for a
-            first beloved novel between lectures, a young professional unwinding with midnight
-            chapters, or a lifelong reader keeping handwritten journals beside your morning coffee,
-            there is a shelf here waiting for you.
+            So we built a thoughtful online bookstore sanctuary and reading community—never a
+            rushed algorithmic feed. Whether you are a student hunting for the best books to read
+            between lectures, a young professional unwinding with midnight chapters, or lifelong
+            book lovers keeping handwritten journals beside morning coffee, there is a shelf here
+            waiting for you.
           </p>
         </div>
 

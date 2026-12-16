@@ -190,12 +190,13 @@ export const ReadersCornerPage: React.FC<ReadersCornerPageProps> = ({
             <p className="text-xs tracking-[0.18em] uppercase text-[#7A582C]">
               Community Sanctuary
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#542536]">
-              Reader’s Corner
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#542536] [text-wrap:balance]">
+              Reader’s Corner: A Reading Community for Book Lovers
             </h1>
             <p className="text-base text-[#644E54] leading-relaxed">
-              A gathering place for shared reading memories, our Book of the Month, what sits open
-              on our tables today, and thoughtful Reading Circle conversations.
+              A warm reading community gathering place for book lovers—featuring shared reading
+              memories, our Book of the Month, curated book recommendations, and thoughtful Reading
+              Circle conversations.
             </p>
           </div>
           <button

@@ -75,12 +75,13 @@ export const ContactPage: React.FC = () => {
             <p className="text-xs tracking-[0.18em] uppercase text-[#7A582C]">
               Write to Us
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#542536]">
-              Contact Between Pages
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#542536] [text-wrap:balance]">
+              Contact Our Online Bookstore & Reading Desk
             </h1>
             <p className="text-base text-[#644E54] leading-relaxed">
-              Have a book you think belongs on The Sunday Shelf, a question about our Reading
-              Circle, or a literary collaboration in mind? Send a note to our editorial desk.
+              Have book recommendations for The Sunday Shelf, a question about our reading
+              community and Reading Circle, or a literary collaboration in mind? Send a note to our
+              editorial desk.
             </p>
           </div>
         </div>

@@ -14,44 +14,44 @@ import { getBlogPostBySlug } from './data/blogPosts';
 
 const PAGE_META: Record<PageRoute, { title: string; description: string }> = {
   home: {
-    title: 'Between Pages – Every book takes you somewhere.',
+    title: 'Between Pages – Vintage-Inspired Online Bookstore',
     description:
-      'Discover books by genre and mood, browse The Sunday Shelf, read Between the Lines, and connect with readers at Between Pages.',
+      'Explore Between Pages, a vintage-inspired online bookstore for curated book recommendations, fiction books, literary essays, and a warm reading community.',
   },
   discover: {
-    title: 'Discover Books – Between Pages',
+    title: 'Best Books to Read & Fiction Books | Between Pages',
     description:
-      'Explore curated books across Romance, Mystery & Thriller, Classics, Fantasy, Personal Growth, and Poetry, or search by reading mood.',
+      'Discover the best books to read across fiction books, classics, romance, mystery, fantasy, and poetry with curated book recommendations by mood.',
   },
   journal: {
-    title: 'Between the Lines – The Reading Journal | Between Pages',
+    title: 'Reading Journal & Book Notes | Between Pages',
     description:
-      'Stories, thoughts and everything in between. Essays, reading lists, author stories, and book notes from Between Pages.',
+      'Read Between the Lines for thoughtful book recommendations, literary essays, author notes, and curated books for readers seeking quiet inspiration.',
   },
   blog: {
-    title: 'Blog – Long-Form Essays on Books & Reading Life | Between Pages',
+    title: 'Between Pages Literary Blog – Essays & Reading Life',
     description:
-      'Read thoughtful, long-form articles on slow reading rituals, vintage bookstores, classic literature, and building meaningful reading circles.',
+      'Explore our literary blog for book lovers with long-form essays on developing a reading habit, the benefits of reading books, and classic fiction.',
   },
   'blog-post': {
-    title: 'Blog Article – Between Pages',
+    title: 'Literary Blog Article | Between Pages',
     description:
-      'Long-form essays on books, literature, and the reading community from Between Pages.',
+      'Read long-form essays on books, reading habits, classic literature, and building a lasting reading community at Between Pages.',
   },
   'readers-corner': {
-    title: "Reader's Corner – Between Pages",
+    title: 'Reading Community & Book Lovers | Between Pages',
     description:
-      'Explore Book of the Month, Currently Reading, Reading Circle discussions, and community reader stories.',
+      'Join our reading community for book lovers. Browse Book of the Month, Reading Circle discussions, and shared reading stories at Between Pages.',
   },
   'our-story': {
-    title: 'Our Story – Between Pages',
+    title: 'Our Story – Between Pages Online Bookstore',
     description:
-      'Every story begins somewhere. Learn about the vision, mission, and literary community behind Between Pages.',
+      'Meet the vision behind the Between Pages online bookstore—a welcoming sanctuary crafted for book lovers, curated discovery, and shared stories.',
   },
   contact: {
-    title: 'Contact – Between Pages',
+    title: 'Contact Between Pages – Online Bookstore Desk',
     description:
-      'Reach the Between Pages editorial desk with book notes, Reading Circle questions, or community enquiries.',
+      'Write to the Between Pages online bookstore and reading community desk with book recommendations, Reading Circle questions, or collaborations.',
   },
 };
 
@@ -143,6 +143,23 @@ export default function App() {
     setMetaContent('meta[property="og:type"]', 'content', activeBlogPost ? 'article' : 'website');
     setMetaContent('meta[name="twitter:title"]', 'content', meta.title);
     setMetaContent('meta[name="twitter:description"]', 'content', meta.description);
+
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
+
+    let ogUrlMeta = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (!ogUrlMeta) {
+      ogUrlMeta = document.createElement('meta');
+      ogUrlMeta.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrlMeta);
+    }
+    ogUrlMeta.setAttribute('content', canonicalUrl);
 
     const jsonLdId = 'blog-jsonld';
     const existingJsonLd = document.getElementById(jsonLdId);

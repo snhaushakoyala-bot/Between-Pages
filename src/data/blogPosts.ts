@@ -6,24 +6,24 @@ import type { BlogPost } from '../types/blog';
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'art-of-slow-reading-building-a-cosy-ritual',
-    title: 'The Art of Slow Reading: How to Build a Cosy Daily Reading Ritual',
-    metaTitle: 'The Art of Slow Reading: Build a Cosy Daily Reading Ritual | Between Pages',
+    title: 'How to Develop a Reading Habit: The Art of Slow, Cosy Reading',
+    metaTitle: 'How to Develop a Reading Habit with Slow Reading | Between Pages',
     metaDescription:
-      'Rediscover mindful reading with our guide to creating a warm, cosy reading nook, nurturing a daily reading habit, and savouring every chapter at an unhurried pace.',
+      'Learn how to develop a reading habit through slow, cosy daily rituals. Discover the benefits of reading books at an unhurried pace with practical tips for book lovers.',
     category: 'Reading Rituals',
     author: 'Eleanor Vance',
     publishedDate: 'December 10, 2026',
     publishedIso: '2026-12-10',
     readingTime: '7 min read',
     excerpt:
-      'Step away from rushing through annual book tallies. Learn how to shape a warm reading nook, pair small sensory cues with your pages, and turn twenty quiet minutes into the gentlest hour of your day.',
+      'Step away from rushing through annual book tallies. Learn how to develop a reading habit by shaping a warm reading nook, pairing sensory cues with your pages, and enjoying the calm benefits of reading books.',
     keywords: [
+      'how to develop a reading habit',
+      'benefits of reading books',
       'slow reading',
       'cosy reading ritual',
+      'book lovers',
       'reading nook',
-      'daily reading habit',
-      'mindful reading',
-      'vintage bookstore aesthetic',
     ],
     coverImage: cozyReadingNookImg,
     coverAlt:
@@ -89,9 +89,9 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         id: 'building-a-daily-reading-habit',
-        heading: 'Simple Steps to Build a Sustainable Daily Reading Habit',
+        heading: 'How to Develop a Reading Habit That Lasts Every Season',
         paragraphs: [
-          'Consistency grows from tenderness rather than strict willpower. Rather than promising yourself two uninterrupted hours every evening, attach your cosy reading ritual to a quiet seam that already exists in your day—the twenty minutes after morning coffee, a slow lunch break away from your desk, or the final half-hour before sleep.',
+          'Consistency grows from tenderness rather than strict willpower. One of the quietest benefits of reading books daily is how quickly your mind learns to settle—so rather than promising yourself two uninterrupted hours every evening, attach your cosy reading ritual to a calm seam that already exists in your day, such as morning coffee or the final half-hour before sleep.',
         ],
         subsections: [
           {
@@ -124,24 +124,24 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'why-vintage-bookstores-and-classic-literature-endure',
-    title: 'Why Vintage Bookstores and Classic Literature Still Matter in a Digital Age',
-    metaTitle: 'Why Vintage Bookstores & Classic Literature Still Matter | Between Pages',
+    title: 'The Benefits of Reading Books & Why Classic Fiction Still Endures',
+    metaTitle: 'Benefits of Reading Books & Classic Fiction | Between Pages',
     metaDescription:
-      'Explore why independent bookshops, second-hand paperbacks, and timeless classic literature continue to captivate modern readers seeking warmth, serendipity, and lasting stories.',
+      'Explore the lasting benefits of reading books and why vintage bookstores and the best fiction books to read continue to inspire modern book lovers everywhere.',
     category: 'Literary Heritage',
     author: 'Soren Lindqvist',
     publishedDate: 'November 28, 2026',
     publishedIso: '2026-11-28',
     readingTime: '8 min read',
     excerpt:
-      'Algorithms can predict what you clicked last week, yet only a creaking shelf inside an independent bookshop can surprise you with a century-old voice you never knew you needed.',
+      'Algorithms can predict what you clicked last week, yet the lasting benefits of reading books shine brightest inside vintage bookstores—where classic novels and the best fiction books to read still surprise every generation.',
     keywords: [
+      'benefits of reading books',
+      'best fiction books to read',
       'vintage bookstore',
+      'online bookstore',
       'classic literature',
-      'independent bookshop',
-      'second-hand books',
-      'timeless novels',
-      'book discovery',
+      'book lovers',
     ],
     coverImage: vintageBookshelfImg,
     coverAlt:
@@ -176,9 +176,9 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         id: 'why-classic-literature-feels-modern',
-        heading: 'Why Classic Literature Still Feels Startlingly Alive',
+        heading: 'The Best Fiction Books to Read & Why Classics Feel Alive',
         paragraphs: [
-          'Many readers meet classic literature for the first time through hurried school exams and walk away assuming old novels are stiff or distant. Returning to timeless novels voluntarily, without an essay prompt hanging over your head, reveals something astonishing: beneath the bonnets, carriage lamps, and formal letters, classic writers were wrestling with the exact anxieties we feel today.',
+          'Many book lovers meet classic literature for the first time through hurried school exams and walk away assuming old novels are distant. Yet returning voluntarily reveals the enduring benefits of reading books across centuries: beneath carriage lamps and formal letters, the best fiction books to read wrestle with the exact hopes, doubts, and friendships we feel today.',
         ],
         pullQuote:
           'Classic books endure not because they belong to the past, but because every generation quietly discovers its own heart hidden between their pages.',
@@ -221,24 +221,24 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'how-to-start-a-thoughtful-reading-circle',
-    title: 'How to Start a Thoughtful Reading Circle That Keeps People Coming Back',
-    metaTitle: 'How to Start a Thoughtful Reading Circle | Between Pages',
+    title: 'How to Start a Reading Community & Book Circle That Lasts',
+    metaTitle: 'How to Build a Reading Community & Book Circle | Between Pages',
     metaDescription:
-      'Discover practical book club ideas for gathering a warm reading circle, crafting meaningful book discussion questions, and nurturing a lasting literary community.',
+      'Learn how to build a warm reading community for book lovers, choose the best fiction books to read together, and spark lively book recommendations every month.',
     category: 'Reading Community',
     author: 'Nadia Patel',
     publishedDate: 'November 14, 2026',
     publishedIso: '2026-11-14',
     readingTime: '7 min read',
     excerpt:
-      'A memorable book club is never about lecturing over plot summaries. Here is how to shape a welcoming reading circle filled with tea, open-ended questions, and conversations that linger past dusk.',
+      'A memorable reading community is never about lecturing over plot summaries. Here is how to shape a welcoming book circle with tea, the best fiction books to read together, and conversations that linger past dusk.',
     keywords: [
+      'reading community',
+      'book lovers',
+      'best fiction books to read',
+      'book recommendations',
       'reading circle',
       'book club ideas',
-      'reading community',
-      'book discussion questions',
-      'literary community',
-      'shared reading',
     ],
     coverImage: readingCircleTableImg,
     coverAlt:
@@ -273,9 +273,9 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         id: 'selecting-books-everyone-loves',
-        heading: 'Choosing Books That Spark Rich Conversation',
+        heading: 'Choosing the Best Fiction Books to Read Together',
         paragraphs: [
-          'A crowd-pleasing bestseller is not always the strongest choice for a reading circle. The liveliest discussions grow around stories with layered motives, evocative settings, or moral ambiguity—books where two thoughtful friends can finish the same chapter and arrive at entirely different conclusions.',
+          'A crowd-pleasing bestseller is not always the strongest pick for a reading community. The liveliest book recommendations grow around stories with layered motives, evocative settings, or moral ambiguity—the best fiction books to read where two thoughtful book lovers can finish the same chapter and arrive at entirely different conclusions.',
         ],
         subsections: [
           {
