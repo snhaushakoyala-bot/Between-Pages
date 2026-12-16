@@ -2,7 +2,6 @@ import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import type { Book, DiscussionNote, Genre, Mood, PageRoute, ReaderStory } from './types/literary';
 import { Footer, Header } from './components/Layout';
 import { HomePage } from './pages/HomePage';
-import { NotFoundPage } from './pages/NotFoundPage';
 import seoMeta from './data/seoMeta.json';
 
 // Code-split secondary routes and modal to keep the initial JS bundle lean
@@ -29,6 +28,9 @@ const BlogArticlePage = lazy(() =>
 );
 const BookDetailModal = lazy(() =>
   import('./components/BookDetailModal').then((m) => ({ default: m.BookDetailModal }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
 
 const PAGE_PATHS: Record<Exclude<PageRoute, 'blog-post' | 'not-found'>, string> = {
@@ -156,6 +158,7 @@ export default function App() {
 
   const [stories, setStories] = useState<ReaderStory[]>([]);
   const [discussions, setDiscussions] = useState<DiscussionNote[]>([]);
+  const [discussionsLoaded, setDiscussionsLoaded] = useState(false);
 
   const [savedBookIds, setSavedBookIds] = useState<string[]>(() => {
     try {
@@ -389,7 +392,7 @@ export default function App() {
     };
   }, []);
 
-  // Load community stories and Reading Circle notes from backend
+  // Load community stories for Home and Reader's Corner
   useEffect(() => {
     fetch('/api/stories')
       .then((res) => (res.ok ? res.json() : null))
@@ -397,14 +400,19 @@ export default function App() {
         if (data?.stories) setStories(data.stories);
       })
       .catch(() => {});
+  }, []);
 
+  // Defer Reading Circle discussions fetch until Reader's Corner is opened
+  useEffect(() => {
+    if (currentPage !== 'readers-corner' || discussionsLoaded) return;
     fetch('/api/discussions')
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { discussions?: DiscussionNote[] } | null) => {
         if (data?.discussions) setDiscussions(data.discussions);
+        setDiscussionsLoaded(true);
       })
       .catch(() => {});
-  }, []);
+  }, [currentPage, discussionsLoaded]);
 
   const navigate = useCallback((page: PageRoute, preserveArticle = false) => {
     if (page === 'blog-post' || page === 'not-found') return;

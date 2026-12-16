@@ -31,6 +31,7 @@ export interface BlogPost {
   excerpt: string;
   keywords: string[];
   coverImage: string;
+  coverAvif?: string;
   coverAlt: string;
   coverCaption: string;
   introduction: string[];

@@ -49,7 +49,7 @@ export async function loadBlogPostsFromSource(rootDir) {
       {
         name: 'stub-images',
         setup(build) {
-          build.onLoad({ filter: /\.(webp|png|jpe?g|gif|svg)$/i }, (args) => ({
+          build.onLoad({ filter: /\.(avif|webp|png|jpe?g|gif|svg)$/i }, (args) => ({
             contents: `export default ${JSON.stringify(path.basename(args.path))};`,
             loader: 'js',
           }));

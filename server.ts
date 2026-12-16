@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import type { NextFunction, Request, Response } from 'express';
@@ -58,8 +59,143 @@ function resolveFinalRedirect(
   return target === startPath ? null : target;
 }
 
+const COMPRESSIBLE_RE =
+  /^(text\/|application\/(?:javascript|x-javascript|json|ld\+json|xml|rss\+xml|atom\+xml|xhtml\+xml)|image\/svg\+xml)/i;
+
+function pickEncoding(req: Request): 'br' | 'gzip' | null {
+  const header = req.headers['accept-encoding'];
+  if (typeof header !== 'string') return null;
+  if (/\bbr\b/i.test(header)) return 'br';
+  if (/\bgzip\b/i.test(header)) return 'gzip';
+  return null;
+}
+
+function compressionMiddleware(req: Request, res: Response, next: NextFunction): void {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    next();
+    return;
+  }
+  const encoding = pickEncoding(req);
+  if (!encoding) {
+    next();
+    return;
+  }
+
+  const origWrite = res.write.bind(res);
+  const origEnd = res.end.bind(res);
+  let decided = false;
+  let passthrough = false;
+  const chunks: Buffer[] = [];
+  let totalLength = 0;
+  const MAX_BUFFER = 4 * 1024 * 1024;
+
+  const shouldCompress = (): boolean => {
+    if (res.statusCode === 204 || res.statusCode === 304 || res.headersSent) return false;
+    if (res.getHeader('Content-Encoding')) return false;
+    const ct = res.getHeader('Content-Type');
+    if (typeof ct !== 'string' || !COMPRESSIBLE_RE.test(ct.split(';')[0].trim())) return false;
+    return true;
+  };
+
+  const toBuffer = (chunk: unknown, enc?: BufferEncoding): Buffer => {
+    if (Buffer.isBuffer(chunk)) return chunk;
+    if (typeof chunk === 'string') return Buffer.from(chunk, enc || 'utf8');
+    if (chunk instanceof Uint8Array) return Buffer.from(chunk);
+    return Buffer.alloc(0);
+  };
+
+  const flushPassthrough = () => {
+    passthrough = true;
+    for (const c of chunks) origWrite(c);
+    chunks.length = 0;
+  };
+
+  res.write = ((chunk: unknown, encOrCb?: BufferEncoding | ((error: Error | null | undefined) => void), cb?: (error: Error | null | undefined) => void) => {
+    const enc = typeof encOrCb === 'string' ? encOrCb : undefined;
+    const callback = typeof encOrCb === 'function' ? encOrCb : cb;
+
+    if (passthrough) {
+      return origWrite(chunk as string | Uint8Array, enc as BufferEncoding, callback);
+    }
+    if (!decided) {
+      decided = true;
+      if (!shouldCompress()) {
+        passthrough = true;
+        return origWrite(chunk as string | Uint8Array, enc as BufferEncoding, callback);
+      }
+    }
+    const buf = toBuffer(chunk, enc);
+    totalLength += buf.length;
+    if (totalLength > MAX_BUFFER) {
+      flushPassthrough();
+      return origWrite(buf, callback);
+    }
+    chunks.push(buf);
+    if (callback) callback(null);
+    return true;
+  }) as Response['write'];
+
+  res.end = ((chunk?: unknown, encOrCb?: BufferEncoding | (() => void), cb?: () => void) => {
+    const enc = typeof encOrCb === 'string' ? encOrCb : undefined;
+    const callback = typeof encOrCb === 'function' ? encOrCb : cb;
+
+    if (passthrough) {
+      return origEnd(chunk as string | Uint8Array, enc as BufferEncoding, callback);
+    }
+    if (chunk !== undefined && chunk !== null && typeof chunk !== 'function') {
+      const buf = toBuffer(chunk, enc);
+      totalLength += buf.length;
+      chunks.push(buf);
+    }
+    if (!decided) {
+      decided = true;
+    }
+
+    if (req.method === 'HEAD' || !shouldCompress() || totalLength < 1024) {
+      if (totalLength > 0) {
+        const raw = chunks.length === 1 ? chunks[0] : Buffer.concat(chunks, totalLength);
+        return origEnd(raw, callback);
+      }
+      return origEnd(callback);
+    }
+
+    const raw = chunks.length === 1 ? chunks[0] : Buffer.concat(chunks, totalLength);
+    try {
+      const compressed =
+        encoding === 'br'
+          ? zlib.brotliCompressSync(raw, {
+              params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 },
+            })
+          : zlib.gzipSync(raw, { level: 6 });
+
+      if (compressed.length < raw.length) {
+        const etag = res.getHeader('ETag');
+        if (typeof etag === 'string' && !etag.startsWith('W/')) {
+          res.setHeader('ETag', `W/${etag}`);
+        }
+        res.setHeader('Content-Encoding', encoding);
+        res.setHeader('Content-Length', String(compressed.length));
+        res.append('Vary', 'Accept-Encoding');
+        return origEnd(compressed, callback);
+      }
+    } catch {
+      // Fall back to uncompressed response if compression throws
+    }
+    return origEnd(raw, callback);
+  }) as Response['end'];
+
+  next();
+}
+
 async function startServer() {
   const app = express();
+  app.disable('x-powered-by');
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
+  app.use(compressionMiddleware);
   mountApiRoutes(app);
 
   const blogPosts = await loadBlogPostsFromSource(__dirname);
@@ -243,7 +379,21 @@ async function startServer() {
     });
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir, { redirect: false }));
+    app.use(
+      express.static(distDir, {
+        redirect: false,
+        setHeaders(res, filePath) {
+          const normalized = filePath.split(path.sep).join('/');
+          if (normalized.includes('/assets/') && !normalized.includes('/src/assets/')) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else if (normalized.includes('/src/assets/')) {
+            res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+          } else if (normalized.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+          }
+        },
+      })
+    );
 
     app.get('*', (req: Request, res: Response) => {
       if (isAssetOrInternalPath(req.path)) {
@@ -255,7 +405,10 @@ async function startServer() {
 
       if (GONE_PATHS.has(cleanPath)) {
         const notFoundPath = path.resolve(distDir, '404.html');
-        res.status(410).set({ 'X-Robots-Tag': 'noindex, nofollow' });
+        res.status(410).set({
+          'X-Robots-Tag': 'noindex, nofollow',
+          'Cache-Control': 'no-cache',
+        });
         if (fs.existsSync(notFoundPath)) {
           res.sendFile(notFoundPath);
         } else {
@@ -271,13 +424,22 @@ async function startServer() {
             : path.resolve(distDir, cleanPath.replace(/^\/+/, ''), 'index.html');
         if (fs.existsSync(filePath)) {
           const canonicalUrl = `${getRequestOrigin(req)}${cleanPath}`;
-          res.status(200).set({ Link: `<${canonicalUrl}>; rel="canonical"` }).sendFile(filePath);
+          res
+            .status(200)
+            .set({
+              Link: `<${canonicalUrl}>; rel="canonical"`,
+              'Cache-Control': 'public, max-age=0, must-revalidate',
+            })
+            .sendFile(filePath);
           return;
         }
       }
 
       const notFoundPath = path.resolve(distDir, '404.html');
-      res.status(404).set({ 'X-Robots-Tag': 'noindex, follow' });
+      res.status(404).set({
+        'X-Robots-Tag': 'noindex, follow',
+        'Cache-Control': 'no-cache',
+      });
       if (fs.existsSync(notFoundPath)) {
         res.sendFile(notFoundPath);
       } else {

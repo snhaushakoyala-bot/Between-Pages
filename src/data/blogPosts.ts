@@ -1,6 +1,9 @@
 import cozyReadingNookImg from '../assets/images/blog_cozy_reading_nook.webp';
+import cozyReadingNookAvif from '../assets/images/blog_cozy_reading_nook.avif';
 import vintageBookshelfImg from '../assets/images/blog_vintage_bookshelf.webp';
+import vintageBookshelfAvif from '../assets/images/blog_vintage_bookshelf.avif';
 import readingCircleTableImg from '../assets/images/blog_reading_circle_table.webp';
+import readingCircleTableAvif from '../assets/images/blog_reading_circle_table.avif';
 import type { BlogPost } from '../types/blog';
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -26,6 +29,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'reading nook',
     ],
     coverImage: cozyReadingNookImg,
+    coverAvif: cozyReadingNookAvif,
     coverAlt:
       'Cream armchair with a deep burgundy wool throw beside a leaded arched window, brass reading lamp, open book, pencil, and steaming teacup for a cosy daily reading ritual.',
     coverCaption:
@@ -171,6 +175,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'book lovers',
     ],
     coverImage: vintageBookshelfImg,
+    coverAvif: vintageBookshelfAvif,
     coverAlt:
       'Floor-to-ceiling wooden shelves inside a vintage bookstore lined with clothbound classic fiction books in burgundy, forest green, navy, and ochre beside a paned window and desk holding open books, spectacles, fountain pen, and teacup.',
     coverCaption:
@@ -295,6 +300,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'book club ideas',
     ],
     coverImage: readingCircleTableImg,
+    coverAvif: readingCircleTableAvif,
     coverAlt:
       'Sunlit wooden reading community table draped with natural linen, showing three open annotated fiction books, steaming burgundy and stoneware mugs, a green clothbound notebook, and a brass fountain pen beside wooden shelves.',
     coverCaption:

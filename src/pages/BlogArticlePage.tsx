@@ -98,15 +98,20 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
                 <p className="font-serif text-xl text-[#542536] mt-3 max-w-md">{post.title}</p>
               </div>
             ) : (
-              <img
-                src={post.coverImage}
-                alt={post.coverAlt}
-                fetchPriority="high"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                onError={() => setImageFailed(true)}
-                className="w-full h-full object-cover"
-              />
+              <picture className="block w-full h-full">
+                {post.coverAvif && <source type="image/avif" srcSet={post.coverAvif} />}
+                <img
+                  src={post.coverImage}
+                  alt={post.coverAlt}
+                  width={1376}
+                  height={768}
+                  fetchPriority="high"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImageFailed(true)}
+                  className="w-full h-full object-cover"
+                />
+              </picture>
             )}
           </div>
           <figcaption className="mt-3 text-xs font-serif italic text-[#644E54]">

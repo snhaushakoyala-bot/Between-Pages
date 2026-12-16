@@ -29,15 +29,21 @@ const BlogCoverImage: React.FC<{ post: BlogPost; className?: string; lazy?: bool
   }
 
   return (
-    <img
-      src={post.coverImage}
-      alt={post.coverAlt}
-      loading={lazy ? 'lazy' : undefined}
-      decoding={lazy ? 'async' : undefined}
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-      className={`w-full h-full object-cover ${className}`}
-    />
+    <picture className="block w-full h-full">
+      {post.coverAvif && <source type="image/avif" srcSet={post.coverAvif} />}
+      <img
+        src={post.coverImage}
+        alt={post.coverAlt}
+        width={1376}
+        height={768}
+        loading={lazy ? 'lazy' : undefined}
+        fetchPriority={lazy ? undefined : 'high'}
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+        className={`w-full h-full object-cover ${className}`}
+      />
+    </picture>
   );
 };
 
