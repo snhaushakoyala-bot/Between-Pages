@@ -197,6 +197,34 @@ export default function App() {
     setMetaContent('meta[name="twitter:title"]', 'content', meta.title);
     setMetaContent('meta[name="twitter:description"]', 'content', meta.description);
 
+    const isMissingArticle = currentPage === 'blog-post' && !activeBlogPost;
+    setMetaContent(
+      'meta[name="robots"]',
+      'content',
+      isMissingArticle ? 'noindex, follow' : 'index, follow'
+    );
+
+    const resolvedBlogImage = activeBlogPost
+      ? new URL(activeBlogPost.coverImage, window.location.origin).href
+      : null;
+
+    const existingOgImg = document.querySelector<HTMLMetaElement>('meta[property="og:image"]');
+    const existingTwImg = document.querySelector<HTMLMetaElement>('meta[name="twitter:image"]');
+    if (resolvedBlogImage) {
+      const ogImg = existingOgImg ?? document.createElement('meta');
+      ogImg.setAttribute('property', 'og:image');
+      ogImg.setAttribute('content', resolvedBlogImage);
+      if (!existingOgImg) document.head.appendChild(ogImg);
+
+      const twImg = existingTwImg ?? document.createElement('meta');
+      twImg.setAttribute('name', 'twitter:image');
+      twImg.setAttribute('content', resolvedBlogImage);
+      if (!existingTwImg) document.head.appendChild(twImg);
+    } else {
+      existingOgImg?.remove();
+      existingTwImg?.remove();
+    }
+
     const canonicalPath = activeBlogPost
       ? `/blog/${activeBlogPost.slug}`
       : currentPage === 'blog-post'
@@ -230,7 +258,9 @@ export default function App() {
         '@type': 'BlogPosting',
         headline: activeBlogPost.title,
         description: activeBlogPost.metaDescription,
+        image: resolvedBlogImage,
         datePublished: activeBlogPost.publishedIso,
+        dateModified: activeBlogPost.publishedIso,
         author: {
           '@type': 'Person',
           name: activeBlogPost.author,
@@ -248,6 +278,77 @@ export default function App() {
       if (!existingJsonLd) document.head.appendChild(script);
     } else if (existingJsonLd) {
       existingJsonLd.remove();
+    }
+
+    const faqJsonLdId = 'blog-faq-jsonld';
+    const existingFaqJsonLd = document.getElementById(faqJsonLdId);
+    if (activeBlogPost?.faqs && activeBlogPost.faqs.length > 0) {
+      const faqScript = existingFaqJsonLd ?? document.createElement('script');
+      faqScript.id = faqJsonLdId;
+      faqScript.setAttribute('type', 'application/ld+json');
+      faqScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: activeBlogPost.faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      });
+      if (!existingFaqJsonLd) document.head.appendChild(faqScript);
+    } else if (existingFaqJsonLd) {
+      existingFaqJsonLd.remove();
+    }
+
+    const breadcrumbId = 'breadcrumb-jsonld';
+    const existingBreadcrumb = document.getElementById(breadcrumbId);
+    const breadcrumbLabels: Record<Exclude<PageRoute, 'home' | 'blog-post'>, string> = {
+      discover: 'Discover',
+      journal: 'The Reading Journal',
+      blog: 'Blog',
+      'readers-corner': "Reader's Corner",
+      'our-story': 'Our Story',
+      contact: 'Contact',
+    };
+    if (currentPage !== 'home') {
+      const items: { name: string; item: string }[] = [
+        { name: 'Home', item: `${window.location.origin}/` },
+      ];
+      if (currentPage === 'blog-post' && activeBlogPost) {
+        items.push({ name: 'Blog', item: `${window.location.origin}/blog` });
+        items.push({
+          name: activeBlogPost.title,
+          item: `${window.location.origin}/blog/${activeBlogPost.slug}`,
+        });
+      } else if (currentPage !== 'blog-post') {
+        items.push({
+          name: breadcrumbLabels[currentPage],
+          item: `${window.location.origin}${PAGE_PATHS[currentPage]}`,
+        });
+      }
+      if (items.length > 1) {
+        const bcScript = existingBreadcrumb ?? document.createElement('script');
+        bcScript.id = breadcrumbId;
+        bcScript.setAttribute('type', 'application/ld+json');
+        bcScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: items.map((entry, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: entry.name,
+            item: entry.item,
+          })),
+        });
+        if (!existingBreadcrumb) document.head.appendChild(bcScript);
+      } else if (existingBreadcrumb) {
+        existingBreadcrumb.remove();
+      }
+    } else if (existingBreadcrumb) {
+      existingBreadcrumb.remove();
     }
   }, [currentPage, activeBlogPost]);
 

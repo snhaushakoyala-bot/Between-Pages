@@ -13,6 +13,11 @@ export interface BlogSection {
   bullets?: string[];
 }
 
+export interface BlogFaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -32,5 +37,6 @@ export interface BlogPost {
   sections: BlogSection[];
   conclusionHeading: string;
   conclusion: string[];
+  faqs?: BlogFaqItem[];
   relatedBookIds: string[];
 }

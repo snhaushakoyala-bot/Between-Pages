@@ -101,6 +101,8 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
               <img
                 src={post.coverImage}
                 alt={post.coverAlt}
+                fetchPriority="high"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 onError={() => setImageFailed(true)}
                 className="w-full h-full object-cover"
@@ -177,6 +179,40 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
               <p key={cIdx}>{para}</p>
             ))}
           </section>
+
+          {/* Frequently Asked Questions (SEO & GEO) */}
+          {post.faqs && post.faqs.length > 0 && (
+            <section
+              id="faq"
+              aria-labelledby="faq-heading"
+              className="mt-10 pt-8 border-t border-[#542536]/15 space-y-6"
+            >
+              <div className="space-y-1.5">
+                <p className="text-xs tracking-[0.16em] uppercase text-[#7A582C]">
+                  Reader Questions
+                </p>
+                <h2
+                  id="faq-heading"
+                  className="font-serif text-2xl sm:text-3xl font-semibold text-[#542536] leading-snug"
+                >
+                  Frequently Asked Questions
+                </h2>
+              </div>
+
+              <div className="divide-y divide-[#542536]/15 border-y border-[#542536]/15">
+                {post.faqs.map((item, fIdx) => (
+                  <div key={fIdx} className="py-5 space-y-2">
+                    <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#542536] leading-snug">
+                      {item.question}
+                    </h3>
+                    <p className="text-[15px] sm:text-base leading-[1.75] text-[#2C1D22]">
+                      {item.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Subtle Keywords / Topics Metadata (Unboxed) */}
           <div className="pt-6 border-t border-[#542536]/12 text-xs text-[#644E54]">

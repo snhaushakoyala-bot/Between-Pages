@@ -363,23 +363,53 @@ export function mountApiRoutes(app: express.Express): void {
     });
   });
 
-  app.get('/sitemap.xml', (req: Request, res: Response) => {
-    const rawHost = (req.get('x-forwarded-host') || req.get('host') || 'localhost:3000').split(',')[0].trim();
+  const resolveOrigin = (req: Request): string => {
+    const rawHost = (req.get('x-forwarded-host') || req.get('host') || 'localhost:3000')
+      .split(',')[0]
+      .trim();
     const safeHost = rawHost.replace(/[^a-zA-Z0-9.-:]/g, '');
-    const protoHeader = (req.get('x-forwarded-proto') || req.protocol || 'https').split(',')[0].trim();
+    const protoHeader = (req.get('x-forwarded-proto') || req.protocol || 'https')
+      .split(',')[0]
+      .trim();
     const protocol = protoHeader === 'http' ? 'http' : 'https';
     const configured = process.env.APP_URL?.trim().replace(/\/+$/, '');
-    const origin =
-      configured && /^https?:\/\//i.test(configured) ? configured : `${protocol}://${safeHost}`;
+    return configured && /^https?:\/\//i.test(configured) ? configured : `${protocol}://${safeHost}`;
+  };
+
+  app.get('/robots.txt', (req: Request, res: Response) => {
+    const origin = resolveOrigin(req);
+    res
+      .status(200)
+      .type('text/plain; charset=utf-8')
+      .send(`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+  });
+
+  app.get('/sitemap.xml', (req: Request, res: Response) => {
+    const origin = resolveOrigin(req);
 
     const urls = [
       { loc: '/', priority: '1.0', changefreq: 'weekly' },
       { loc: '/discover', priority: '0.9', changefreq: 'weekly' },
       { loc: '/journal', priority: '0.8', changefreq: 'weekly' },
       { loc: '/blog', priority: '0.9', changefreq: 'weekly' },
-      { loc: '/blog/how-to-develop-a-reading-habit', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-10' },
-      { loc: '/blog/benefits-of-reading-books', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-28' },
-      { loc: '/blog/start-a-reading-community', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-14' },
+      {
+        loc: '/blog/how-to-develop-a-reading-habit',
+        priority: '0.8',
+        changefreq: 'monthly',
+        lastmod: '2026-12-10',
+      },
+      {
+        loc: '/blog/benefits-of-reading-books',
+        priority: '0.8',
+        changefreq: 'monthly',
+        lastmod: '2026-11-28',
+      },
+      {
+        loc: '/blog/start-a-reading-community',
+        priority: '0.8',
+        changefreq: 'monthly',
+        lastmod: '2026-11-14',
+      },
       { loc: '/readers-corner', priority: '0.8', changefreq: 'weekly' },
       { loc: '/our-story', priority: '0.7', changefreq: 'monthly' },
       { loc: '/contact', priority: '0.6', changefreq: 'monthly' },

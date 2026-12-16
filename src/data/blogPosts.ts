@@ -7,7 +7,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'how-to-develop-a-reading-habit',
     title: 'How to Develop a Reading Habit: The Art of Slow, Cosy Reading',
-    metaTitle: 'How to Develop a Reading Habit with Slow Reading | Between Pages',
+    metaTitle: 'How to Develop a Reading Habit Guide | Between Pages',
     metaDescription:
       'Learn how to develop a reading habit with slow, cosy daily rituals. Discover practical tips, nook ideas, and the calming benefits of reading books every night.',
     category: 'Reading Rituals',
@@ -120,6 +120,33 @@ export const BLOG_POSTS: BlogPost[] = [
       'A cosy daily reading ritual is one of the quietest kindnesses you can offer yourself in a fast, loud week. When you trade speed for attentiveness—warming a teacup, drawing a blanket across your knees, and letting the brass lamp glow softly beside an open page—reading stops being a task on your evening checklist and becomes a sanctuary you look forward to returning to.',
       'Tonight, leave your phone just beyond reach, open a story that feels like rain against leaded glass, and let twenty slow minutes carry you somewhere unhurried.',
     ],
+    faqs: [
+      {
+        question: 'How do I develop a daily reading habit as a beginner?',
+        answer:
+          'Start with just 15 to 20 minutes a day at a consistent cue, such as after morning coffee or before sleep. Keeping a book you genuinely enjoy nearby—and your phone in another room—makes reading easier to repeat without forcing strict page targets.',
+      },
+      {
+        question: 'What is slow reading and how is it different from speed reading?',
+        answer:
+          'Slow reading focuses on comprehension, emotional depth, and noticing an author’s style instead of finishing books as fast as possible. Unlike speed reading, which prioritises volume, slow reading helps you remember stories longer and feel calmer while you read.',
+      },
+      {
+        question: 'What is the best time of day to read for better focus?',
+        answer:
+          'Early morning before checking screens and the last half-hour before bed are the most reliable windows for uninterrupted focus. Evening reading under warm, dim lighting also signals your mind to wind down for rest.',
+      },
+      {
+        question: 'How can I overcome a reading slump without quitting?',
+        answer:
+          'Switch to a shorter book, a comforting favourite, or a completely different genre such as lyrical fantasy or poetry. Giving yourself permission to pause a book that feels like homework often brings curiosity back within a few evenings.',
+      },
+      {
+        question: 'Do I need a dedicated room to create a cosy reading nook?',
+        answer:
+          'No—any quiet corner with a comfortable chair, a warm bedside or desk lamp, a throw blanket, and space for a mug works well. Consistent sensory cues matter far more than the size of the room.',
+      },
+    ],
     relatedBookIds: ['book-piranesi', 'book-wintering', 'book-devotions'],
   },
   {
@@ -217,12 +244,39 @@ export const BLOG_POSTS: BlogPost[] = [
       'Digital tools are wonderful conveniences—they let us carry libraries in a coat pocket and find out-of-print essays in seconds. Yet the enduring appeal of vintage bookstores and classic literature teaches us something irreplaceable: the richest stories rarely shout for our attention. They wait patiently on a warm wooden shelf, ready to reward whichever curious reader slows down long enough to reach for the spine.',
       'The next time you feel overwhelmed by endless scrolling, step toward an independent bookshop—or wander our Classics and Mood shelves—and pick the volume whose quiet promise speaks straight to your week.',
     ],
+    faqs: [
+      {
+        question: 'What are the main benefits of reading books regularly?',
+        answer:
+          'Regular reading strengthens focus, expands vocabulary, deepens empathy, and gives the mind a restorative break from fast-paced screens. Fictional stories in particular help readers reflect on human relationships and unfamiliar perspectives at a calm pace.',
+      },
+      {
+        question: 'Why do vintage bookstores still matter in a digital age?',
+        answer:
+          'Vintage and independent bookstores offer human curation, serendipitous discovery, and tactile charm that automated recommendations cannot replicate. Browsing physical shelves often introduces readers to overlooked classic novels and thoughtful handwritten notes.',
+      },
+      {
+        question: 'Where should I start if I want to read classic literature?',
+        answer:
+          'Begin with shorter, emotionally vivid classics such as Jane Austen’s Persuasion, Charlotte Brontë’s Jane Eyre, or Fyodor Dostoevsky’s White Nights. Reading for pleasure—without treating classics like exam assignments—makes their humour and honesty stand out immediately.',
+      },
+      {
+        question: 'How do I choose the best fiction books to read next?',
+        answer:
+          'Choose books by the mood you want to inhabit rather than chasing bestseller lists alone. Notice whether you are craving quiet comfort, gothic mystery, second-chance romance, or lyrical prose, then browse curated recommendations that match that feeling.',
+      },
+      {
+        question: 'Are printed books better than e-books for deep reading?',
+        answer:
+          'Both formats have their place: e-books are convenient for travel, while printed books encourage fewer distractions, stronger spatial memory of pages, and a tactile experience free from screen notifications. Many book lovers enjoy combining both.',
+      },
+    ],
     relatedBookIds: ['book-persuasion', 'book-shadow-of-the-wind', 'book-jane-eyre'],
   },
   {
     slug: 'start-a-reading-community',
     title: 'How to Start a Reading Community & Book Circle That Lasts',
-    metaTitle: 'How to Build a Reading Community & Book Circle | Between Pages',
+    metaTitle: 'How to Start a Reading Community & Circle | Between Pages',
     metaDescription:
       'Learn how to start a warm reading community and book circle for book lovers, pick the best fiction books to read together, and spark lasting book conversations.',
     category: 'Reading Community',
@@ -321,6 +375,33 @@ export const BLOG_POSTS: BlogPost[] = [
     conclusion: [
       'A thoughtful reading circle does not require scholarly credentials, matched editions, or formal agendas. All it truly asks for is curiosity, kindness, and a willingness to listen as carefully to your fellow readers as you do to the author on the page.',
       'Send a short invitation to three or four book-loving friends this week, pick a story worth lingering over, and leave a notebook beside the mugs. Before long, you will have built a small sanctuary that carries every member comfortably through the seasons—just like the discussions blooming inside our own Reader’s Corner.',
+    ],
+    faqs: [
+      {
+        question: 'How many people should be in a reading circle or book club?',
+        answer:
+          'Four to seven regular readers is an ideal size for thoughtful conversation. Smaller groups give quieter voices room to share reflections without splitting into side conversations or feeling rushed.',
+      },
+      {
+        question: 'How often should a reading community meet?',
+        answer:
+          'Meeting once every four to six weeks keeps momentum steady while giving busy members generous time to finish each book. Choosing a predictable rhythm—such as the last Sunday afternoon of each month—helps attendance stay consistent.',
+      },
+      {
+        question: 'How do we pick the best fiction books to read together?',
+        answer:
+          'Look for stories with layered characters, atmospheric settings, or moral complexity that spark differing viewpoints. Alternating longer immersive novels with shorter weekend reads and rotating member nominations keeps the reading list fresh.',
+      },
+      {
+        question: 'What if someone joins the meeting without finishing the book?',
+        answer:
+          'Welcome them anyway and let them decide if they mind light spoilers. A warm reading community values curiosity and shared company over strict completion rules.',
+      },
+      {
+        question: 'Can a reading circle work well online as well as in person?',
+        answer:
+          'Yes—virtual book clubs thrive when they pair a clear reading schedule with a small, focused discussion group and three or four open-ended questions shared in advance. Many readers even combine online check-ins with occasional café or park meetups.',
+      },
     ],
     relatedBookIds: ['book-84-charing-cross', 'book-secret-history', 'book-letters-to-a-young-poet'],
   },
