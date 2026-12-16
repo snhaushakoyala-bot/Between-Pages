@@ -5,6 +5,7 @@ import {
   buildJsonLdForRoute,
   injectSeoIntoHtml,
   loadBlogPostsFromSource,
+  resolveBuildOrigin,
   resolveBundledAsset,
 } from './seo-inject.mjs';
 
@@ -30,7 +31,7 @@ async function run() {
     throw new Error('dist/index.html not found. Run vite build first.');
   }
   const baseHtml = fs.readFileSync(templatePath, 'utf8');
-  const origin = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
+  const origin = resolveBuildOrigin(process.env);
   const blogPosts = await loadBlogPostsFromSource(rootDir);
 
   let count = 0;

@@ -9,6 +9,8 @@ import {
   buildJsonLdForRoute,
   injectSeoIntoHtml,
   loadBlogPostsFromSource,
+  normalizeHttpsOrigin,
+  resolveBuildOrigin,
 } from './scripts/seo-inject.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -33,13 +35,12 @@ function isAssetOrInternalPath(reqPath: string): boolean {
 }
 
 function getRequestOrigin(req: Request): string {
-  const configured = process.env.APP_URL?.trim().replace(/\/+$/, '');
-  if (configured && /^https?:\/\//i.test(configured)) return configured;
+  const envOrigin = resolveBuildOrigin(process.env);
+  if (envOrigin) return envOrigin;
   const host = (req.get('x-forwarded-host') || req.get('host') || `localhost:${PORT}`)
     .split(',')[0]
     .trim();
-  const proto = (req.get('x-forwarded-proto') || req.protocol || 'http').split(',')[0].trim();
-  return `${proto === 'https' ? 'https' : 'http'}://${host}`;
+  return normalizeHttpsOrigin(host) || `http://localhost:${PORT}`;
 }
 
 function resolveFinalRedirect(
@@ -158,11 +159,12 @@ async function startServer() {
         >
       )[cleanPath];
       if (pageMeta) {
+        const canonicalUrl = `${origin}${cleanPath}`;
         const html = injectSeoIntoHtml(transformed, {
           title: pageMeta.title,
           description: pageMeta.description,
           robots: pageMeta.robots,
-          canonicalUrl: `${origin}${cleanPath}`,
+          canonicalUrl,
           ogType: 'website',
           jsonLdScripts: buildJsonLdForRoute({
             origin,
@@ -172,7 +174,13 @@ async function startServer() {
             blogImageUrl: null,
           }),
         });
-        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(html);
+        res
+          .status(200)
+          .set({
+            'Content-Type': 'text/html; charset=utf-8',
+            Link: `<${canonicalUrl}>; rel="canonical"`,
+          })
+          .end(html);
         return;
       }
 
@@ -193,11 +201,12 @@ async function startServer() {
           | undefined;
         if (post) {
           const imageUrl = `${origin}/src/assets/images/${post.coverImage}`;
+          const canonicalUrl = `${origin}/blog/${post.slug}`;
           const html = injectSeoIntoHtml(transformed, {
             title: post.metaTitle,
             description: post.metaDescription,
             robots: 'index, follow',
-            canonicalUrl: `${origin}/blog/${post.slug}`,
+            canonicalUrl,
             ogType: 'article',
             imageUrl,
             jsonLdScripts: buildJsonLdForRoute({
@@ -208,7 +217,13 @@ async function startServer() {
               blogImageUrl: imageUrl,
             }),
           });
-          res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(html);
+          res
+            .status(200)
+            .set({
+              'Content-Type': 'text/html; charset=utf-8',
+              Link: `<${canonicalUrl}>; rel="canonical"`,
+            })
+            .end(html);
           return;
         }
       }
@@ -255,7 +270,8 @@ async function startServer() {
             ? path.resolve(distDir, 'index.html')
             : path.resolve(distDir, cleanPath.replace(/^\/+/, ''), 'index.html');
         if (fs.existsSync(filePath)) {
-          res.status(200).sendFile(filePath);
+          const canonicalUrl = `${getRequestOrigin(req)}${cleanPath}`;
+          res.status(200).set({ Link: `<${canonicalUrl}>; rel="canonical"` }).sendFile(filePath);
           return;
         }
       }

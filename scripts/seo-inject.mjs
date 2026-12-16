@@ -12,6 +12,31 @@ export function escapeHtml(str) {
     .replace(/>/g, '&gt;');
 }
 
+export function normalizeHttpsOrigin(rawOrigin) {
+  const trimmed = String(rawOrigin || '').trim().replace(/\/+$/, '');
+  if (!trimmed) return '';
+  const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    const u = new URL(withScheme);
+    const isLocal = u.hostname === 'localhost' || u.hostname === '127.0.0.1';
+    if (!isLocal && u.protocol === 'http:') {
+      u.protocol = 'https:';
+    }
+    return u.origin;
+  } catch {
+    return '';
+  }
+}
+
+export function resolveBuildOrigin(env = process.env) {
+  const candidates = [env.APP_URL, env.VERCEL_PROJECT_PRODUCTION_URL, env.VERCEL_URL];
+  for (const candidate of candidates) {
+    const origin = normalizeHttpsOrigin(candidate);
+    if (origin) return origin;
+  }
+  return '';
+}
+
 export async function loadBlogPostsFromSource(rootDir) {
   const entry = path.resolve(rootDir, 'src/data/blogPosts.ts');
   const result = await esbuild.build({

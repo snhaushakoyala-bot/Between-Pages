@@ -234,25 +234,41 @@ export default function App() {
       existingTwImg?.remove();
     }
 
-    const existingCanonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const existingOgUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    const canonicalEls = Array.from(
+      document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')
+    );
+    const ogUrlEls = Array.from(
+      document.querySelectorAll<HTMLMetaElement>('meta[property="og:url"]')
+    );
     if (isNotFound) {
-      existingCanonical?.remove();
-      existingOgUrl?.remove();
+      canonicalEls.forEach((el) => el.remove());
+      ogUrlEls.forEach((el) => el.remove());
     } else if (currentPage !== 'blog-post' || activeBlogPost) {
       const canonicalPath = activeBlogPost
         ? `/blog/${activeBlogPost.slug}`
         : PAGE_PATHS[currentPage as Exclude<PageRoute, 'blog-post' | 'not-found'>];
-      const canonicalUrl = `${window.location.origin}${canonicalPath}`;
-      const canonicalLink = existingCanonical ?? document.createElement('link');
+      const rawOrigin = window.location.origin;
+      const isLocal =
+        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      const preferredOrigin =
+        !isLocal && rawOrigin.startsWith('http://')
+          ? rawOrigin.replace(/^http:\/\//, 'https://')
+          : rawOrigin;
+      const canonicalUrl = `${preferredOrigin}${canonicalPath}`;
+
+      const [firstCanonical, ...extraCanonicals] = canonicalEls;
+      extraCanonicals.forEach((el) => el.remove());
+      const canonicalLink = firstCanonical ?? document.createElement('link');
       canonicalLink.setAttribute('rel', 'canonical');
       canonicalLink.setAttribute('href', canonicalUrl);
-      if (!existingCanonical) document.head.appendChild(canonicalLink);
+      if (!firstCanonical) document.head.appendChild(canonicalLink);
 
-      const ogUrlMeta = existingOgUrl ?? document.createElement('meta');
+      const [firstOgUrl, ...extraOgUrls] = ogUrlEls;
+      extraOgUrls.forEach((el) => el.remove());
+      const ogUrlMeta = firstOgUrl ?? document.createElement('meta');
       ogUrlMeta.setAttribute('property', 'og:url');
       ogUrlMeta.setAttribute('content', canonicalUrl);
-      if (!existingOgUrl) document.head.appendChild(ogUrlMeta);
+      if (!firstOgUrl) document.head.appendChild(ogUrlMeta);
     }
 
     const jsonLdId = 'blog-jsonld';

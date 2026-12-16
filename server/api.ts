@@ -364,16 +364,30 @@ export function mountApiRoutes(app: express.Express): void {
   });
 
   const resolveOrigin = (req: Request): string => {
+    const candidates = [
+      process.env.APP_URL,
+      process.env.VERCEL_PROJECT_PRODUCTION_URL,
+      process.env.VERCEL_URL,
+    ];
+    for (const raw of candidates) {
+      const trimmed = raw?.trim().replace(/\/+$/, '');
+      if (!trimmed) continue;
+      const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+      try {
+        const u = new URL(withScheme);
+        const isLocal = u.hostname === 'localhost' || u.hostname === '127.0.0.1';
+        if (!isLocal && u.protocol === 'http:') u.protocol = 'https:';
+        return u.origin;
+      } catch {
+        continue;
+      }
+    }
     const rawHost = (req.get('x-forwarded-host') || req.get('host') || 'localhost:3000')
       .split(',')[0]
       .trim();
     const safeHost = rawHost.replace(/[^a-zA-Z0-9.-:]/g, '');
-    const protoHeader = (req.get('x-forwarded-proto') || req.protocol || 'https')
-      .split(',')[0]
-      .trim();
-    const protocol = protoHeader === 'http' ? 'http' : 'https';
-    const configured = process.env.APP_URL?.trim().replace(/\/+$/, '');
-    return configured && /^https?:\/\//i.test(configured) ? configured : `${protocol}://${safeHost}`;
+    const isLocalHost = /^localhost(?::|$)|^127\.0\.0\.1(?::|$)/i.test(safeHost);
+    return `${isLocalHost ? 'http' : 'https'}://${safeHost}`;
   };
 
   app.get('/robots.txt', (req: Request, res: Response) => {
