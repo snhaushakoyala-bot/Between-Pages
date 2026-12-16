@@ -91,7 +91,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onOpenPost }) => {
               />
             </a>
 
-            <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+            <div className="lg:col-span-6 p-5 sm:p-10 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#644E54]">
                   <span className="font-medium text-[#7A582C]">{leadPost.category}</span>
@@ -165,7 +165,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onOpenPost }) => {
                   />
                 </a>
 
-                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
+                <div className="p-5 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-[#644E54]">
                       <span className="font-medium text-[#7A582C]">{post.category}</span>
@@ -193,9 +193,9 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onOpenPost }) => {
                     <a
                       href={`/blog/${post.slug}`}
                       onClick={(e) => handleLinkClick(e, post.slug)}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#542536] border-b border-[#B28A55] pb-0.5 hover:text-[#3D1926] transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 py-2.5 -my-2.5 sm:py-0 sm:my-0 text-sm font-medium text-[#542536] hover:text-[#3D1926] transition-colors whitespace-nowrap"
                     >
-                      <span>
+                      <span className="border-b border-[#B28A55] pb-0.5">
                         Read article<span className="sr-only">: {post.title}</span>
                       </span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />

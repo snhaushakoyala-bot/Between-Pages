@@ -36,28 +36,28 @@ export const BookDetailModal: React.FC<BookDetailModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#2C1D22]/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#2C1D22]/60 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="book-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#FAF5EC] text-[#2C1D22] border border-[#542536]/20 shadow-2xl"
+        className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-[#FAF5EC] text-[#2C1D22] border border-[#542536]/20 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex justify-end px-4 pt-4 pointer-events-none">
+        <div className="sticky top-0 z-10 flex justify-end px-3 pt-3 sm:px-4 sm:pt-4 pointer-events-none">
           <button
             type="button"
             onClick={onClose}
             aria-label="Close book details"
-            className="pointer-events-auto inline-flex items-center justify-center w-10 h-10 rounded bg-[#F2E8D8] border border-[#542536]/20 text-[#542536] hover:bg-[#542536] hover:text-[#F2E8D8] transition-colors shadow-sm"
+            className="pointer-events-auto inline-flex items-center justify-center w-11 h-11 sm:w-10 sm:h-10 rounded bg-[#F2E8D8] border border-[#542536]/20 text-[#542536] hover:bg-[#542536] hover:text-[#F2E8D8] transition-colors shadow-sm"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="px-6 pb-8 pt-2 sm:px-10 sm:pb-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div className="px-5 pb-7 pt-2 sm:px-10 sm:pb-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start">
           <div className="md:col-span-5 max-w-[240px] mx-auto md:max-w-none w-full">
             <BookCoverPlate book={book} size="lg" />
             <div className="mt-4 pt-3 border-t border-[#542536]/15 flex items-center justify-between text-xs text-[#644E54]">
@@ -119,7 +119,7 @@ export const BookDetailModal: React.FC<BookDetailModalProps> = ({
                       onSelectMood(mood);
                       onClose();
                     }}
-                    className="px-3 py-1.5 text-xs font-medium rounded border border-[#542536]/20 bg-[#F2E8D8] text-[#542536] hover:bg-[#542536] hover:text-[#F2E8D8] transition-colors whitespace-nowrap"
+                    className="px-3.5 py-2 sm:px-3 sm:py-1.5 min-h-[40px] sm:min-h-0 text-xs font-medium rounded border border-[#542536]/20 bg-[#F2E8D8] text-[#542536] hover:bg-[#542536] hover:text-[#F2E8D8] transition-colors whitespace-nowrap"
                   >
                     {mood}
                   </button>

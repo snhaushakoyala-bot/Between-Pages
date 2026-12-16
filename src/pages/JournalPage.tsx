@@ -41,7 +41,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
           <button
             type="button"
             onClick={() => onSelectArticle(null)}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#542536] hover:underline mb-8 min-h-[40px]"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#542536] hover:underline mb-8 min-h-[44px] sm:min-h-[40px]"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Between the Lines</span>
@@ -169,7 +169,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
             <button
               type="button"
               onClick={() => setSelectedCategory('All')}
-              className={`px-4 py-2 text-xs sm:text-sm font-medium rounded border transition-colors whitespace-nowrap min-h-[40px] ${
+              className={`px-4 py-2 text-xs sm:text-sm font-medium rounded border transition-colors whitespace-nowrap min-h-[44px] sm:min-h-[40px] ${
                 selectedCategory === 'All'
                   ? 'bg-[#542536] text-[#F2E8D8] border-[#542536]'
                   : 'bg-[#F2E8D8] text-[#2C1D22] border-[#542536]/20 hover:border-[#542536]'
@@ -182,7 +182,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 text-xs sm:text-sm font-medium rounded border transition-colors whitespace-nowrap min-h-[40px] ${
+                className={`px-4 py-2 text-xs sm:text-sm font-medium rounded border transition-colors whitespace-nowrap min-h-[44px] sm:min-h-[40px] ${
                   selectedCategory === category
                     ? 'bg-[#542536] text-[#F2E8D8] border-[#542536]'
                     : 'bg-[#F2E8D8] text-[#2C1D22] border-[#542536]/20 hover:border-[#542536]'
@@ -273,7 +273,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectArticle(article.id)}
-                  className="inline-flex items-center gap-1.5 font-medium text-[#542536] hover:underline"
+                  className="inline-flex items-center gap-1.5 font-medium text-[#542536] hover:underline min-h-[40px] sm:min-h-0"
                 >
                   <span>Read article</span>
                   <ArrowRight className="w-3.5 h-3.5" />

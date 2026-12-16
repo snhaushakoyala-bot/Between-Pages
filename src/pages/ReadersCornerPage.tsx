@@ -276,7 +276,7 @@ export const ReadersCornerPage: React.FC<ReadersCornerPageProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenBook(book)}
-                        className="hover:underline decoration-[#B28A55]"
+                        className="inline-flex items-center min-h-[40px] sm:min-h-0 text-left hover:underline decoration-[#B28A55]"
                       >
                         {book.title}
                       </button>
@@ -412,7 +412,7 @@ export const ReadersCornerPage: React.FC<ReadersCornerPageProps> = ({
                       value={circleName}
                       onChange={(e) => setCircleName(e.target.value)}
                       placeholder="e.g. Priya S."
-                      className="w-full min-h-[42px] px-3.5 py-2 rounded bg-[#FAF5EC] border border-[#542536]/20 text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
+                      className="w-full min-h-[44px] sm:min-h-[42px] px-3.5 py-2 rounded bg-[#FAF5EC] border border-[#542536]/20 text-base lg:text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
                     />
                   </div>
                   <div>
@@ -428,7 +428,7 @@ export const ReadersCornerPage: React.FC<ReadersCornerPageProps> = ({
                       value={circleComment}
                       onChange={(e) => setCircleComment(e.target.value)}
                       placeholder="Share a thought from your reading..."
-                      className="w-full px-3.5 py-2.5 rounded bg-[#FAF5EC] border border-[#542536]/20 text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
+                      className="w-full px-3.5 py-2.5 rounded bg-[#FAF5EC] border border-[#542536]/20 text-base lg:text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
                     />
                   </div>
                 </div>
@@ -557,7 +557,7 @@ export const ReadersCornerPage: React.FC<ReadersCornerPageProps> = ({
                   onChange={(e) => setReaderName(e.target.value)}
                   placeholder="e.g. Elena Rostova"
                   required
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded bg-[#F2E8D8] border border-[#542536]/20 text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded bg-[#F2E8D8] border border-[#542536]/20 text-base lg:text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
                 />
               </div>
               <div>
@@ -573,7 +573,7 @@ export const ReadersCornerPage: React.FC<ReadersCornerPageProps> = ({
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="e.g. Lisbon, Window Seat"
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded bg-[#F2E8D8] border border-[#542536]/20 text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded bg-[#F2E8D8] border border-[#542536]/20 text-base lg:text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
                 />
               </div>
             </div>
@@ -593,7 +593,7 @@ export const ReadersCornerPage: React.FC<ReadersCornerPageProps> = ({
                   onChange={(e) => setStoryTitle(e.target.value)}
                   placeholder="e.g. A Paperback Found on a Night Train"
                   required
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded bg-[#F2E8D8] border border-[#542536]/20 text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded bg-[#F2E8D8] border border-[#542536]/20 text-base lg:text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
                 />
               </div>
               <div>
@@ -609,7 +609,7 @@ export const ReadersCornerPage: React.FC<ReadersCornerPageProps> = ({
                   value={favoriteBook}
                   onChange={(e) => setFavoriteBook(e.target.value)}
                   placeholder="e.g. Persuasion"
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded bg-[#F2E8D8] border border-[#542536]/20 text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded bg-[#F2E8D8] border border-[#542536]/20 text-base lg:text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
                 />
               </div>
             </div>
@@ -628,7 +628,7 @@ export const ReadersCornerPage: React.FC<ReadersCornerPageProps> = ({
                 onChange={(e) => setStoryText(e.target.value)}
                 placeholder="Write about how this book found you or what reading means in your daily life..."
                 required
-                className="w-full px-3.5 py-2.5 rounded bg-[#F2E8D8] border border-[#542536]/20 text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
+                className="w-full px-3.5 py-2.5 rounded bg-[#F2E8D8] border border-[#542536]/20 text-base lg:text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
               />
             </div>
 

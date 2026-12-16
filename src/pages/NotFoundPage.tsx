@@ -46,9 +46,9 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
           <a
             href="/blog"
             onClick={(e) => handleNav(e, 'blog')}
-            className="text-sm font-medium text-[#542536] border-b border-[#B28A55] pb-0.5 hover:text-[#3D1926] transition-colors px-2 py-2"
+            className="inline-flex items-center min-h-[44px] sm:min-h-0 text-sm font-medium text-[#542536] hover:text-[#3D1926] transition-colors px-2"
           >
-            Visit our Literary Blog
+            <span className="border-b border-[#B28A55] pb-0.5">Visit our Literary Blog</span>
           </a>
         </div>
       </div>

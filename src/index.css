@@ -20,6 +20,8 @@
     background-color: #F2E8D8;
     color: #2C1D22;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   h1, h2, h3, h4, .font-editorial {
@@ -45,11 +47,18 @@
 
 .drop-cap::first-letter {
   font-family: var(--font-serif);
-  font-size: 3.5rem;
+  font-size: 3rem;
   line-height: 0.85;
   float: left;
-  padding-right: 0.75rem;
+  padding-right: 0.625rem;
   padding-top: 0.25rem;
   color: #542536;
   font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .drop-cap::first-letter {
+    font-size: 3.5rem;
+    padding-right: 0.75rem;
+  }
 }

@@ -57,7 +57,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
           <a
             href="/blog"
             onClick={(e) => handleBlogNav(e)}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#542536] hover:underline min-h-[40px]"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#542536] hover:underline min-h-[44px] sm:min-h-[40px]"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to All Blog Articles</span>
@@ -364,9 +364,9 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
             <a
               href="/blog"
               onClick={(e) => handleBlogNav(e)}
-              className="text-sm font-medium text-[#542536] border-b border-[#B28A55] pb-0.5 hover:text-[#3D1926]"
+              className="inline-flex items-center py-2.5 -my-2.5 sm:py-0 sm:my-0 text-sm font-medium text-[#542536] hover:text-[#3D1926]"
             >
-              View all articles
+              <span className="border-b border-[#B28A55] pb-0.5">View all articles</span>
             </a>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -397,7 +397,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
                 <a
                   href={`/blog/${other.slug}`}
                   onClick={(e) => handleBlogNav(e, other.slug)}
-                  className="self-start inline-flex items-center gap-1.5 text-sm font-medium text-[#542536] hover:underline"
+                  className="self-start inline-flex items-center gap-1.5 py-2.5 -my-2.5 sm:py-0 sm:my-0 text-sm font-medium text-[#542536] hover:underline"
                 >
                   <span>
                     Read article<span className="sr-only">: {other.title}</span>

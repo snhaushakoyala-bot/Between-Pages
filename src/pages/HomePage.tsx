@@ -78,9 +78,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                   e.preventDefault();
                   document.getElementById('sunday-shelf')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="text-sm font-medium text-[#542536] border-b border-[#B28A55] pb-0.5 hover:text-[#3D1926] transition-colors"
+                className="inline-flex items-center py-2.5 -my-2.5 sm:py-0 sm:my-0 text-sm font-medium text-[#542536] hover:text-[#3D1926] transition-colors"
               >
-                Visit The Sunday Shelf
+                <span className="border-b border-[#B28A55] pb-0.5">Visit The Sunday Shelf</span>
               </a>
             </div>
           </div>
@@ -110,9 +110,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('discover')}
-              className="self-start sm:self-auto inline-flex items-center gap-2 text-sm font-medium text-[#542536] border-b border-[#B28A55] pb-0.5 hover:text-[#3D1926] transition-colors whitespace-nowrap"
+              className="self-start sm:self-auto inline-flex items-center gap-2 py-2.5 -my-2.5 sm:py-0 sm:my-0 text-sm font-medium text-[#542536] hover:text-[#3D1926] transition-colors whitespace-nowrap"
             >
-              <span>View full catalogue</span>
+              <span className="border-b border-[#B28A55] pb-0.5">View full catalogue</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -308,9 +308,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenBook(book)}
-                  className="self-start inline-flex items-center gap-1.5 text-xs font-medium text-[#542536] border-b border-[#B28A55] pb-0.5 hover:text-[#3D1926]"
+                  className="self-start inline-flex items-center gap-1.5 py-2.5 -my-2.5 sm:py-0 sm:my-0 text-xs font-medium text-[#542536] hover:text-[#3D1926]"
                 >
-                  <span>Read book notes</span>
+                  <span className="border-b border-[#B28A55] pb-0.5">Read book notes</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </article>
@@ -338,9 +338,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('discover')}
-              className="self-start sm:self-auto inline-flex items-center gap-2 text-sm font-medium text-[#542536] border-b border-[#B28A55] pb-0.5 hover:text-[#3D1926]"
+              className="self-start sm:self-auto inline-flex items-center gap-2 py-2.5 -my-2.5 sm:py-0 sm:my-0 text-sm font-medium text-[#542536] hover:text-[#3D1926]"
             >
-              <span>Discover more</span>
+              <span className="border-b border-[#B28A55] pb-0.5">Discover more</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -392,7 +392,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenBook(book)}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#542536] hover:underline decoration-[#B28A55]"
+                    className="inline-flex items-center gap-1.5 py-2.5 -my-2.5 sm:py-0 sm:my-0 text-sm font-medium text-[#542536] hover:underline decoration-[#B28A55]"
                   >
                     <span>Open book details</span>
                     <ArrowRight className="w-4 h-4" />
@@ -427,9 +427,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                   e.preventDefault();
                   onNavigate('blog');
                 }}
-                className="text-sm font-medium text-[#542536] border-b border-[#B28A55] pb-0.5 hover:text-[#3D1926] transition-colors whitespace-nowrap"
+                className="inline-flex items-center py-2.5 -my-2.5 sm:py-0 sm:my-0 text-sm font-medium text-[#542536] hover:text-[#3D1926] transition-colors whitespace-nowrap"
               >
-                Visit the Literary Blog
+                <span className="border-b border-[#B28A55] pb-0.5">Visit the Literary Blog</span>
               </a>
               <button
                 type="button"
@@ -473,7 +473,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenArticle(article.id)}
-                    className="font-medium text-[#542536] hover:underline whitespace-nowrap"
+                    className="inline-flex items-center py-2.5 -my-2.5 sm:py-0 sm:my-0 font-medium text-[#542536] hover:underline whitespace-nowrap"
                   >
                     Read essay
                   </button>
@@ -550,7 +550,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('readers-corner')}
-                  className="text-xs font-medium text-[#E2C391] hover:underline whitespace-nowrap"
+                  className="inline-flex items-center py-2.5 -my-2.5 sm:py-0 sm:my-0 text-xs font-medium text-[#E2C391] hover:underline whitespace-nowrap"
                 >
                   Join Reading Circle
                 </button>
@@ -568,7 +568,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate('readers-corner')}
-                    className="text-xs text-[#7A582C] hover:underline"
+                    className="inline-flex items-center py-2.5 -my-2.5 sm:py-0 sm:my-0 text-xs text-[#7A582C] hover:underline"
                   >
                     Read all
                   </button>
@@ -630,7 +630,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate('readers-corner')}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#542536] hover:underline"
+                    className="inline-flex items-center gap-1.5 py-2.5 -my-2.5 sm:py-0 sm:my-0 text-xs font-medium text-[#542536] hover:underline"
                   >
                     <span>View Reading Circle</span>
                     <ArrowRight className="w-3.5 h-3.5" />

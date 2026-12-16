@@ -44,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
             e.preventDefault();
             handleNav('home');
           }}
-          className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#542536] whitespace-nowrap shrink-0"
+          className="inline-flex items-center min-h-[44px] sm:min-h-0 font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#542536] whitespace-nowrap shrink-0"
         >
           Between Pages
         </a>
@@ -233,7 +233,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 e.preventDefault();
                 onNavigate('home');
               }}
-              className="inline-block font-serif text-2xl font-semibold text-[#F2E8D8]"
+              className="inline-flex items-center min-h-[44px] lg:min-h-0 font-serif text-2xl font-semibold text-[#F2E8D8]"
             >
               Between Pages
             </a>
@@ -251,7 +251,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h3 className="font-serif text-sm font-semibold tracking-wide text-[#E2C391]">
               Explore
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-0.5 lg:space-y-2 text-sm">
               {[
                 { page: 'home' as PageRoute, label: 'Home', href: '/' },
                 { page: 'discover' as PageRoute, label: 'Discover', href: '/discover' },
@@ -269,7 +269,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                       e.preventDefault();
                       onNavigate(link.page);
                     }}
-                    className="text-[#F2E8D8]/85 hover:text-[#E2C391] transition-colors"
+                    className="inline-flex items-center min-h-[40px] min-w-[44px] lg:min-h-0 lg:min-w-0 text-[#F2E8D8]/85 hover:text-[#E2C391] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -283,11 +283,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h3 className="font-serif text-sm font-semibold tracking-wide text-[#E2C391]">
               Connect
             </h3>
-            <ul className="space-y-2 text-sm text-[#F2E8D8]/85">
+            <ul className="space-y-0.5 lg:space-y-2 text-sm text-[#F2E8D8]/85">
               <li>
                 <a
                   href="mailto:hello@betweenpages.club"
-                  className="hover:text-[#E2C391] transition-colors"
+                  className="inline-flex items-center min-h-[40px] lg:min-h-0 break-all hover:text-[#E2C391] transition-colors"
                 >
                   hello@betweenpages.club
                 </a>
@@ -300,7 +300,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     e.preventDefault();
                     onNavigate('contact');
                   }}
-                  className="hover:text-[#E2C391] transition-colors"
+                  className="inline-flex items-center min-h-[40px] lg:min-h-0 hover:text-[#E2C391] transition-colors"
                 >
                   Enquiry Form
                 </a>
@@ -310,7 +310,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   href="https://www.instagram.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#E2C391] transition-colors"
+                  className="inline-flex items-center min-h-[40px] lg:min-h-0 hover:text-[#E2C391] transition-colors"
                 >
                   Instagram
                 </a>
@@ -320,7 +320,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   href="https://www.goodreads.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#E2C391] transition-colors"
+                  className="inline-flex items-center min-h-[40px] lg:min-h-0 hover:text-[#E2C391] transition-colors"
                 >
                   Goodreads Circle
                 </a>
@@ -349,7 +349,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   required
-                  className="flex-1 min-h-[44px] px-3.5 py-2 rounded bg-[#FAF5EC] text-[#2C1D22] placeholder:text-[#644E54] text-sm border border-[#B28A55]/40 focus:outline-none focus:ring-2 focus:ring-[#E2C391]"
+                  className="flex-1 min-h-[44px] px-3.5 py-2 rounded bg-[#FAF5EC] text-[#2C1D22] placeholder:text-[#644E54] text-base lg:text-sm border border-[#B28A55]/40 focus:outline-none focus:ring-2 focus:ring-[#E2C391]"
                 />
                 <button
                   type="submit"
@@ -359,12 +359,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   {submitting ? 'Sending...' : 'Subscribe'}
                 </button>
               </div>
-              <label className="flex items-start gap-2.5 text-xs text-[#F2E8D8]/80 cursor-pointer">
+              <label className="flex items-start gap-2.5 text-xs text-[#F2E8D8]/80 cursor-pointer py-1">
                 <input
                   type="checkbox"
                   checked={consent}
                   onChange={(e) => setConsent(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded accent-[#B28A55]"
+                  className="mt-0.5 h-5 w-5 sm:h-4 sm:w-4 shrink-0 rounded accent-[#B28A55]"
                 />
                 <span>
                   I agree to receive occasional editorial letters from Between Pages in accordance

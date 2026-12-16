@@ -4,7 +4,7 @@ import type { Book, Genre } from '../types/literary';
 export const HeroLettersIllustration: React.FC = () => {
   return (
     <figure className="relative w-full h-full flex flex-col">
-      <div className="relative w-full flex-1 min-h-[360px] lg:min-h-[460px] bg-[#E8DEC9] border border-[#542536]/15 overflow-hidden flex items-center justify-center p-6 sm:p-10">
+      <div className="relative w-full flex-1 min-h-[250px] sm:min-h-[360px] lg:min-h-[460px] bg-[#E8DEC9] border border-[#542536]/15 overflow-hidden flex items-center justify-center p-5 sm:p-10">
         {/* Warm window-light gradient */}
         <div
           aria-hidden="true"
@@ -18,7 +18,7 @@ export const HeroLettersIllustration: React.FC = () => {
         {/* Hairline inner archival frame */}
         <div
           aria-hidden="true"
-          className="absolute inset-4 border border-[#B28A55]/35 pointer-events-none"
+          className="absolute inset-3 sm:inset-4 border border-[#B28A55]/35 pointer-events-none"
         />
 
         <svg

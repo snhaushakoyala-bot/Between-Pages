@@ -107,7 +107,7 @@ export const ContactPage: React.FC = () => {
                   <p className="font-medium text-[#542536]">General & Editorial Enquiries</p>
                   <a
                     href="mailto:hello@betweenpages.club"
-                    className="text-[#644E54] hover:text-[#542536] underline decoration-[#B28A55]"
+                    className="inline-flex items-center min-h-[40px] sm:min-h-0 break-all text-[#644E54] hover:text-[#542536] underline decoration-[#B28A55]"
                   >
                     hello@betweenpages.club
                   </a>
@@ -131,7 +131,7 @@ export const ContactPage: React.FC = () => {
             <p className="text-sm text-[#644E54] leading-relaxed">
               Follow our weekly shelf notes, seasonal reading prompts, and illustrated excerpts.
             </p>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-0.5 sm:space-y-2.5 text-sm">
               {[
                 { label: 'Instagram — @betweenpages.club', href: 'https://www.instagram.com' },
                 { label: 'Goodreads — Between Pages Circle', href: 'https://www.goodreads.com' },
@@ -143,7 +143,7 @@ export const ContactPage: React.FC = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block text-[#542536] hover:underline decoration-[#B28A55] underline-offset-4"
+                    className="inline-flex items-center min-h-[40px] sm:min-h-0 text-[#542536] hover:underline decoration-[#B28A55] underline-offset-4"
                   >
                     {social.label}
                   </a>
@@ -180,7 +180,7 @@ export const ContactPage: React.FC = () => {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your full name"
                   required
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded bg-[#F2E8D8] border border-[#542536]/20 text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded bg-[#F2E8D8] border border-[#542536]/20 text-base lg:text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
                 />
               </div>
 
@@ -198,7 +198,7 @@ export const ContactPage: React.FC = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   required
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded bg-[#F2E8D8] border border-[#542536]/20 text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded bg-[#F2E8D8] border border-[#542536]/20 text-base lg:text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
                 />
               </div>
             </div>
@@ -214,7 +214,7 @@ export const ContactPage: React.FC = () => {
                 id="contact-topic"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                className="w-full min-h-[44px] px-3.5 py-2 rounded bg-[#F2E8D8] border border-[#542536]/20 text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
+                className="w-full min-h-[44px] px-3.5 py-2 rounded bg-[#F2E8D8] border border-[#542536]/20 text-base lg:text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
               >
                 <option value="Book Recommendation or Shelf Note">
                   Book Recommendation or Shelf Note
@@ -241,7 +241,7 @@ export const ContactPage: React.FC = () => {
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Write your message here..."
                 required
-                className="w-full px-3.5 py-2.5 rounded bg-[#F2E8D8] border border-[#542536]/20 text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
+                className="w-full px-3.5 py-2.5 rounded bg-[#F2E8D8] border border-[#542536]/20 text-base lg:text-sm text-[#2C1D22] focus:outline-none focus:ring-2 focus:ring-[#542536]"
               />
             </div>
 

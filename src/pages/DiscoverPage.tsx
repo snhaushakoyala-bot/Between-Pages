@@ -97,7 +97,7 @@ export const DiscoverPage: React.FC<DiscoverPageProps> = ({
                   key={tab.key}
                   type="button"
                   onClick={() => setShelfFilter(tab.key)}
-                  className={`px-4 py-2 text-xs sm:text-sm font-medium rounded border transition-colors whitespace-nowrap min-h-[40px] ${
+                  className={`px-4 py-2 text-xs sm:text-sm font-medium rounded border transition-colors whitespace-nowrap min-h-[44px] sm:min-h-[40px] ${
                     shelfFilter === tab.key
                       ? 'bg-[#542536] text-[#F2E8D8] border-[#542536]'
                       : 'bg-[#FAF5EC] text-[#2C1D22] border-[#542536]/20 hover:border-[#542536]'
@@ -122,7 +122,7 @@ export const DiscoverPage: React.FC<DiscoverPageProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search title or author..."
-                className="w-full min-h-[42px] pl-10 pr-4 py-2 rounded bg-[#FAF5EC] border border-[#542536]/20 text-sm text-[#2C1D22] placeholder:text-[#644E54] focus:outline-none focus:ring-2 focus:ring-[#542536]"
+                className="w-full min-h-[44px] lg:min-h-[42px] pl-10 pr-4 py-2 rounded bg-[#FAF5EC] border border-[#542536]/20 text-base lg:text-sm text-[#2C1D22] placeholder:text-[#644E54] focus:outline-none focus:ring-2 focus:ring-[#542536]"
               />
             </div>
           </div>
@@ -134,7 +134,7 @@ export const DiscoverPage: React.FC<DiscoverPageProps> = ({
               <button
                 type="button"
                 onClick={() => onChangeGenre('All')}
-                className={`px-3.5 py-2 text-xs font-medium rounded border transition-colors whitespace-nowrap min-h-[38px] ${
+                className={`px-3.5 py-2 text-xs font-medium rounded border transition-colors whitespace-nowrap min-h-[44px] sm:min-h-[38px] ${
                   selectedGenre === 'All'
                     ? 'bg-[#542536] text-[#F2E8D8] border-[#542536]'
                     : 'bg-[#FAF5EC] text-[#2C1D22] border-[#542536]/15 hover:border-[#542536]/40'
@@ -147,7 +147,7 @@ export const DiscoverPage: React.FC<DiscoverPageProps> = ({
                   key={genre}
                   type="button"
                   onClick={() => onChangeGenre(genre)}
-                  className={`px-3.5 py-2 text-xs font-medium rounded border transition-colors whitespace-nowrap min-h-[38px] ${
+                  className={`px-3.5 py-2 text-xs font-medium rounded border transition-colors whitespace-nowrap min-h-[44px] sm:min-h-[38px] ${
                     selectedGenre === genre
                       ? 'bg-[#542536] text-[#F2E8D8] border-[#542536]'
                       : 'bg-[#FAF5EC] text-[#2C1D22] border-[#542536]/15 hover:border-[#542536]/40'
@@ -166,7 +166,7 @@ export const DiscoverPage: React.FC<DiscoverPageProps> = ({
               <button
                 type="button"
                 onClick={() => onChangeMood('All')}
-                className={`px-3.5 py-2 text-xs font-medium rounded border transition-colors whitespace-nowrap min-h-[38px] ${
+                className={`px-3.5 py-2 text-xs font-medium rounded border transition-colors whitespace-nowrap min-h-[44px] sm:min-h-[38px] ${
                   selectedMood === 'All'
                     ? 'bg-[#542536] text-[#F2E8D8] border-[#542536]'
                     : 'bg-[#FAF5EC] text-[#2C1D22] border-[#542536]/15 hover:border-[#542536]/40'
@@ -179,7 +179,7 @@ export const DiscoverPage: React.FC<DiscoverPageProps> = ({
                   key={mood}
                   type="button"
                   onClick={() => onChangeMood(mood)}
-                  className={`px-3.5 py-2 text-xs font-medium rounded border transition-colors whitespace-nowrap min-h-[38px] ${
+                  className={`px-3.5 py-2 text-xs font-medium rounded border transition-colors whitespace-nowrap min-h-[44px] sm:min-h-[38px] ${
                     selectedMood === mood
                       ? 'bg-[#542536] text-[#F2E8D8] border-[#542536]'
                       : 'bg-[#FAF5EC] text-[#2C1D22] border-[#542536]/15 hover:border-[#542536]/40'
@@ -199,7 +199,7 @@ export const DiscoverPage: React.FC<DiscoverPageProps> = ({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="inline-flex items-center gap-1 text-[#542536] font-medium hover:underline"
+                className="inline-flex items-center gap-1 text-[#542536] font-medium hover:underline min-h-[44px] sm:min-h-0"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>Clear all filters</span>
@@ -273,7 +273,7 @@ export const DiscoverPage: React.FC<DiscoverPageProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenBook(book)}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#542536] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#542536] hover:underline min-h-[44px] sm:min-h-0"
                     >
                       <span>Book details</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -286,7 +286,7 @@ export const DiscoverPage: React.FC<DiscoverPageProps> = ({
                           ? `Remove ${book.title} from reading list`
                           : `Save ${book.title} to reading list`
                       }
-                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-medium transition-colors ${
+                      className={`inline-flex items-center gap-1 px-3 py-2 sm:px-2.5 sm:py-1.5 min-h-[44px] sm:min-h-0 rounded text-xs font-medium transition-colors ${
                         saved
                           ? 'bg-[#542536] text-[#F2E8D8]'
                           : 'text-[#644E54] hover:text-[#542536] hover:bg-[#F2E8D8]'
