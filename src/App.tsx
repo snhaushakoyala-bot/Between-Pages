@@ -1,61 +1,37 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import type { Book, DiscussionNote, Genre, Mood, PageRoute, ReaderStory } from './types/literary';
 import { Footer, Header } from './components/Layout';
-import { BookDetailModal } from './components/BookDetailModal';
 import { HomePage } from './pages/HomePage';
-import { DiscoverPage } from './pages/DiscoverPage';
-import { JournalPage } from './pages/JournalPage';
-import { ReadersCornerPage } from './pages/ReadersCornerPage';
-import { OurStoryPage } from './pages/OurStoryPage';
-import { ContactPage } from './pages/ContactPage';
-import { BlogListPage } from './pages/BlogListPage';
-import { BlogArticlePage } from './pages/BlogArticlePage';
-import { getBlogPostBySlug } from './data/blogPosts';
+import { NotFoundPage } from './pages/NotFoundPage';
+import seoMeta from './data/seoMeta.json';
 
-const PAGE_META: Record<PageRoute, { title: string; description: string }> = {
-  home: {
-    title: 'Between Pages – Vintage-Inspired Online Bookstore',
-    description:
-      'Explore Between Pages, a vintage-inspired online bookstore for curated book recommendations, fiction books, essays, and a warm reading community of book lovers.',
-  },
-  discover: {
-    title: 'Best Books to Read & Fiction Books | Between Pages',
-    description:
-      'Discover the best books to read across fiction books, classics, romance, mystery, fantasy, and poetry, with curated book recommendations tailored to every mood.',
-  },
-  journal: {
-    title: 'Reading Journal & Book Notes | Between Pages',
-    description:
-      'Read Between the Lines, our literary journal with thoughtful book recommendations, author reflections, and curated books for readers seeking quiet discovery.',
-  },
-  blog: {
-    title: 'Between Pages Literary Blog – Essays & Reading Life',
-    description:
-      'Browse the Between Pages literary blog for book lovers, with long-form essays on developing a reading habit, the benefits of reading books, and classic fiction.',
-  },
-  'blog-post': {
-    title: 'Literary Blog Article | Between Pages',
-    description:
-      'Read thoughtful long-form essays from Between Pages on developing a reading habit, the benefits of reading books, classic fiction, and building reading circles.',
-  },
-  'readers-corner': {
-    title: 'Reading Community & Book Lovers | Between Pages',
-    description:
-      'Join our welcoming reading community for book lovers. Explore Book of the Month, Reading Circle discussions, curated picks, and inspiring stories from readers.',
-  },
-  'our-story': {
-    title: 'Our Story – Between Pages Online Bookstore',
-    description:
-      'Discover the story behind Between Pages, a vintage-inspired online bookstore built for book lovers seeking meaningful discovery, curated shelves, and community.',
-  },
-  contact: {
-    title: 'Contact Between Pages – Online Bookstore Desk',
-    description:
-      'Contact the Between Pages online bookstore desk with book recommendations, Reading Circle questions, reader notes, or literary collaboration ideas for our team.',
-  },
-};
+// Code-split secondary routes and modal to keep the initial JS bundle lean
+const DiscoverPage = lazy(() =>
+  import('./pages/DiscoverPage').then((m) => ({ default: m.DiscoverPage }))
+);
+const JournalPage = lazy(() =>
+  import('./pages/JournalPage').then((m) => ({ default: m.JournalPage }))
+);
+const ReadersCornerPage = lazy(() =>
+  import('./pages/ReadersCornerPage').then((m) => ({ default: m.ReadersCornerPage }))
+);
+const OurStoryPage = lazy(() =>
+  import('./pages/OurStoryPage').then((m) => ({ default: m.OurStoryPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const BlogListPage = lazy(() =>
+  import('./pages/BlogListPage').then((m) => ({ default: m.BlogListPage }))
+);
+const BlogArticlePage = lazy(() =>
+  import('./pages/BlogArticlePage').then((m) => ({ default: m.BlogArticlePage }))
+);
+const BookDetailModal = lazy(() =>
+  import('./components/BookDetailModal').then((m) => ({ default: m.BookDetailModal }))
+);
 
-const PAGE_PATHS: Record<Exclude<PageRoute, 'blog-post'>, string> = {
+const PAGE_PATHS: Record<Exclude<PageRoute, 'blog-post' | 'not-found'>, string> = {
   home: '/',
   discover: '/discover',
   journal: '/journal',
@@ -75,11 +51,7 @@ const PATH_TO_PAGE: Record<string, PageRoute> = {
   '/contact': 'contact',
 };
 
-const LEGACY_SLUG_REDIRECTS: Record<string, string> = {
-  'art-of-slow-reading-building-a-cosy-ritual': 'how-to-develop-a-reading-habit',
-  'why-vintage-bookstores-and-classic-literature-endure': 'benefits-of-reading-books',
-  'how-to-start-a-thoughtful-reading-circle': 'start-a-reading-community',
-};
+const LEGACY_REDIRECTS: Record<string, string> = seoMeta.legacyRedirects;
 
 const VALID_HASH_PAGES: ReadonlySet<string> = new Set<PageRoute>([
   'home',
@@ -100,34 +72,34 @@ interface ParsedRoute {
 function parseRouteFromLocation(): ParsedRoute | null {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
 
-  // Legacy /home redirect to /
-  if (pathname === '/home') {
-    return { page: 'home', blogSlug: null, redirectTo: '/' };
+  // Legacy path redirects (e.g. /home -> /, old blog slugs -> new blog slugs)
+  const directRedirect = LEGACY_REDIRECTS[pathname];
+  if (directRedirect) {
+    if (directRedirect.startsWith('/blog/')) {
+      return {
+        page: 'blog-post',
+        blogSlug: directRedirect.slice('/blog/'.length),
+        redirectTo: directRedirect,
+      };
+    }
+    return { page: PATH_TO_PAGE[directRedirect] ?? 'home', blogSlug: null, redirectTo: directRedirect };
   }
 
-  // Blog article route with legacy slug redirects
+  // Blog article route
   if (pathname.startsWith('/blog/')) {
     const rawSlug = pathname.slice('/blog/'.length);
     try {
       const slug = decodeURIComponent(rawSlug).trim().toLowerCase();
       if (slug && !slug.includes('/')) {
-        const redirectedSlug = LEGACY_SLUG_REDIRECTS[slug];
-        if (redirectedSlug) {
-          return {
-            page: 'blog-post',
-            blogSlug: redirectedSlug,
-            redirectTo: `/blog/${redirectedSlug}`,
-          };
-        }
         return { page: 'blog-post', blogSlug: slug };
       }
     } catch {
-      return { page: 'blog', blogSlug: null, redirectTo: '/blog' };
+      return { page: 'not-found', blogSlug: null };
     }
-    return { page: 'blog', blogSlug: null, redirectTo: '/blog' };
+    return { page: 'not-found', blogSlug: null };
   }
 
-  // Clean path match for all main pages
+  // Clean path match for known pages
   const matchedPage = PATH_TO_PAGE[pathname];
   if (matchedPage && pathname !== '/') {
     return { page: matchedPage, blogSlug: null };
@@ -137,7 +109,7 @@ function parseRouteFromLocation(): ParsedRoute | null {
   const hash = window.location.hash.replace('#', '').trim().toLowerCase();
   if (pathname === '/' && hash) {
     if (VALID_HASH_PAGES.has(hash)) {
-      const page = hash as Exclude<PageRoute, 'blog-post'>;
+      const page = hash as Exclude<PageRoute, 'blog-post' | 'not-found'>;
       return { page, blogSlug: null, redirectTo: PAGE_PATHS[page] };
     }
     // Preserve in-page anchors like #sunday-shelf or #main-content
@@ -148,7 +120,8 @@ function parseRouteFromLocation(): ParsedRoute | null {
     return { page: 'home', blogSlug: null };
   }
 
-  return { page: 'home', blogSlug: null, redirectTo: '/' };
+  // Proper 404 state for unknown paths instead of redirecting to home
+  return { page: 'not-found', blogSlug: null };
 }
 
 function setMetaContent(selector: string, attribute: 'content' | 'href', value: string) {
@@ -156,12 +129,25 @@ function setMetaContent(selector: string, attribute: 'content' | 'href', value: 
   if (el) el.setAttribute(attribute, value);
 }
 
+const PageLoader = () => (
+  <div
+    className="min-h-[60vh] bg-[#F2E8D8] flex items-center justify-center px-4 py-20"
+    role="status"
+    aria-live="polite"
+  >
+    <p className="font-serif italic text-base text-[#644E54]">Turning the page...</p>
+  </div>
+);
+
 export default function App() {
   const [initialRoute] = useState<ParsedRoute>(
     () => parseRouteFromLocation() ?? { page: 'home', blogSlug: null }
   );
   const [currentPage, setCurrentPage] = useState<PageRoute>(initialRoute.page);
   const [activeBlogSlug, setActiveBlogSlug] = useState<string | null>(initialRoute.blogSlug);
+  const [activeBlogPost, setActiveBlogPost] = useState<
+    import('./types/blog').BlogPost | undefined | null
+  >(null);
   const [selectedGenre, setSelectedGenre] = useState<Genre | 'All'>('All');
   const [selectedMood, setSelectedMood] = useState<Mood | 'All'>('All');
   const [activeArticleId, setActiveArticleId] = useState<string | null>(null);
@@ -180,14 +166,43 @@ export default function App() {
     }
   });
 
-  const activeBlogPost =
-    currentPage === 'blog-post' && activeBlogSlug ? getBlogPostBySlug(activeBlogSlug) : undefined;
-
-  // Sync dynamic page title, meta description, OpenGraph, Twitter tags, and BlogPosting JSON-LD for SEO
+  // Lazily load blog post data only when navigating to a blog article
   useEffect(() => {
-    const meta = activeBlogPost
-      ? { title: activeBlogPost.metaTitle, description: activeBlogPost.metaDescription }
-      : PAGE_META[currentPage];
+    if (currentPage !== 'blog-post' || !activeBlogSlug) {
+      setActiveBlogPost(null);
+      return;
+    }
+    let cancelled = false;
+    import('./data/blogPosts')
+      .then(({ getBlogPostBySlug }) => {
+        if (!cancelled) {
+          setActiveBlogPost(getBlogPostBySlug(activeBlogSlug) ?? undefined);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setActiveBlogPost(undefined);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [currentPage, activeBlogSlug]);
+
+  // Sync dynamic page title, meta description, robots, OpenGraph, Twitter tags, canonical, and JSON-LD
+  useEffect(() => {
+    const isNotFound =
+      currentPage === 'not-found' || (currentPage === 'blog-post' && activeBlogPost === undefined);
+    const pageEntry =
+      currentPage !== 'blog-post' && currentPage !== 'not-found'
+        ? seoMeta.pages[PAGE_PATHS[currentPage] as keyof typeof seoMeta.pages]
+        : null;
+
+    const meta = isNotFound
+      ? { title: seoMeta.notFound.title, description: seoMeta.notFound.description }
+      : activeBlogPost
+        ? { title: activeBlogPost.metaTitle, description: activeBlogPost.metaDescription }
+        : pageEntry
+          ? { title: pageEntry.title, description: pageEntry.description }
+          : { title: seoMeta.pages['/'].title, description: seoMeta.pages['/'].description };
 
     document.title = meta.title;
     setMetaContent('meta[name="description"]', 'content', meta.description);
@@ -196,13 +211,7 @@ export default function App() {
     setMetaContent('meta[property="og:type"]', 'content', activeBlogPost ? 'article' : 'website');
     setMetaContent('meta[name="twitter:title"]', 'content', meta.title);
     setMetaContent('meta[name="twitter:description"]', 'content', meta.description);
-
-    const isMissingArticle = currentPage === 'blog-post' && !activeBlogPost;
-    setMetaContent(
-      'meta[name="robots"]',
-      'content',
-      isMissingArticle ? 'noindex, follow' : 'index, follow'
-    );
+    setMetaContent('meta[name="robots"]', 'content', isNotFound ? 'noindex, follow' : 'index, follow');
 
     const resolvedBlogImage = activeBlogPost
       ? new URL(activeBlogPost.coverImage, window.location.origin).href
@@ -225,27 +234,26 @@ export default function App() {
       existingTwImg?.remove();
     }
 
-    const canonicalPath = activeBlogPost
-      ? `/blog/${activeBlogPost.slug}`
-      : currentPage === 'blog-post'
-        ? '/blog'
-        : PAGE_PATHS[currentPage];
-    const canonicalUrl = `${window.location.origin}${canonicalPath}`;
-    let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
+    const existingCanonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const existingOgUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (isNotFound) {
+      existingCanonical?.remove();
+      existingOgUrl?.remove();
+    } else if (currentPage !== 'blog-post' || activeBlogPost) {
+      const canonicalPath = activeBlogPost
+        ? `/blog/${activeBlogPost.slug}`
+        : PAGE_PATHS[currentPage as Exclude<PageRoute, 'blog-post' | 'not-found'>];
+      const canonicalUrl = `${window.location.origin}${canonicalPath}`;
+      const canonicalLink = existingCanonical ?? document.createElement('link');
       canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.setAttribute('href', canonicalUrl);
+      canonicalLink.setAttribute('href', canonicalUrl);
+      if (!existingCanonical) document.head.appendChild(canonicalLink);
 
-    let ogUrlMeta = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
-    if (!ogUrlMeta) {
-      ogUrlMeta = document.createElement('meta');
+      const ogUrlMeta = existingOgUrl ?? document.createElement('meta');
       ogUrlMeta.setAttribute('property', 'og:url');
-      document.head.appendChild(ogUrlMeta);
+      ogUrlMeta.setAttribute('content', canonicalUrl);
+      if (!existingOgUrl) document.head.appendChild(ogUrlMeta);
     }
-    ogUrlMeta.setAttribute('content', canonicalUrl);
 
     const jsonLdId = 'blog-jsonld';
     const existingJsonLd = document.getElementById(jsonLdId);
@@ -261,14 +269,8 @@ export default function App() {
         image: resolvedBlogImage,
         datePublished: activeBlogPost.publishedIso,
         dateModified: activeBlogPost.publishedIso,
-        author: {
-          '@type': 'Person',
-          name: activeBlogPost.author,
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Between Pages',
-        },
+        author: { '@type': 'Person', name: activeBlogPost.author },
+        publisher: { '@type': 'Organization', name: 'Between Pages' },
         keywords: activeBlogPost.keywords.join(', '),
         mainEntityOfPage: {
           '@type': 'WebPage',
@@ -292,10 +294,7 @@ export default function App() {
         mainEntity: activeBlogPost.faqs.map((item) => ({
           '@type': 'Question',
           name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-          },
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
         })),
       });
       if (!existingFaqJsonLd) document.head.appendChild(faqScript);
@@ -305,15 +304,7 @@ export default function App() {
 
     const breadcrumbId = 'breadcrumb-jsonld';
     const existingBreadcrumb = document.getElementById(breadcrumbId);
-    const breadcrumbLabels: Record<Exclude<PageRoute, 'home' | 'blog-post'>, string> = {
-      discover: 'Discover',
-      journal: 'The Reading Journal',
-      blog: 'Blog',
-      'readers-corner': "Reader's Corner",
-      'our-story': 'Our Story',
-      contact: 'Contact',
-    };
-    if (currentPage !== 'home') {
+    if (!isNotFound && currentPage !== 'home') {
       const items: { name: string; item: string }[] = [
         { name: 'Home', item: `${window.location.origin}/` },
       ];
@@ -323,9 +314,9 @@ export default function App() {
           name: activeBlogPost.title,
           item: `${window.location.origin}/blog/${activeBlogPost.slug}`,
         });
-      } else if (currentPage !== 'blog-post') {
+      } else if (pageEntry && currentPage !== 'blog-post') {
         items.push({
-          name: breadcrumbLabels[currentPage],
+          name: pageEntry.breadcrumb,
           item: `${window.location.origin}${PAGE_PATHS[currentPage]}`,
         });
       }
@@ -352,7 +343,7 @@ export default function App() {
     }
   }, [currentPage, activeBlogPost]);
 
-  // Apply client-side redirect on initial load for legacy hash URLs or old blog slugs
+  // Apply client-side redirect on initial load only for legacy hash URLs or old blog slugs
   useEffect(() => {
     if (initialRoute.redirectTo) {
       window.history.replaceState(null, '', initialRoute.redirectTo);
@@ -400,7 +391,7 @@ export default function App() {
   }, []);
 
   const navigate = useCallback((page: PageRoute, preserveArticle = false) => {
-    if (page === 'blog-post') return;
+    if (page === 'blog-post' || page === 'not-found') return;
 
     const targetPath = PAGE_PATHS[page];
     setCurrentPage(page);
@@ -506,95 +497,81 @@ export default function App() {
           />
         )}
 
-        {currentPage === 'discover' && (
-          <DiscoverPage
-            selectedGenre={selectedGenre}
-            selectedMood={selectedMood}
-            savedBookIds={savedBookIds}
-            onChangeGenre={setSelectedGenre}
-            onChangeMood={setSelectedMood}
-            onOpenBook={setActiveBook}
-            onToggleSave={handleToggleSaveBook}
-          />
-        )}
-
-        {currentPage === 'journal' && (
-          <JournalPage
-            activeArticleId={activeArticleId}
-            onSelectArticle={(id) => {
-              setActiveArticleId(id);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            onOpenBook={setActiveBook}
-            onOpenBlog={() => navigate('blog')}
-          />
-        )}
-
-        {currentPage === 'blog' && <BlogListPage onOpenPost={handleOpenBlogPost} />}
-
-        {currentPage === 'blog-post' &&
-          (activeBlogPost ? (
-            <BlogArticlePage
-              key={activeBlogPost.slug}
-              post={activeBlogPost}
-              onBackToBlog={() => navigate('blog')}
-              onOpenPost={handleOpenBlogPost}
+        <Suspense fallback={<PageLoader />}>
+          {currentPage === 'discover' && (
+            <DiscoverPage
+              selectedGenre={selectedGenre}
+              selectedMood={selectedMood}
+              savedBookIds={savedBookIds}
+              onChangeGenre={setSelectedGenre}
+              onChangeMood={setSelectedMood}
               onOpenBook={setActiveBook}
-              onNavigate={navigate}
+              onToggleSave={handleToggleSaveBook}
             />
-          ) : (
-            <section className="bg-[#FAF5EC] min-h-[60vh] flex items-center justify-center px-4 sm:px-8 py-20">
-              <div className="max-w-md text-center space-y-5">
-                <p className="text-xs tracking-[0.18em] uppercase text-[#7A582C]">
-                  Between Pages Blog
-                </p>
-                <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#542536]">
-                  Article not found
-                </h1>
-                <p className="text-sm sm:text-base text-[#644E54] leading-relaxed">
-                  We could not find the essay at this address. Browse all published articles in our
-                  reading blog.
-                </p>
-                <a
-                  href="/blog"
-                  onClick={(e) => {
-                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                    e.preventDefault();
-                    navigate('blog');
-                  }}
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded bg-[#542536] text-[#F2E8D8] text-sm font-medium hover:bg-[#3D1926] transition-colors min-h-[44px]"
-                >
-                  Back to All Blog Articles
-                </a>
-              </div>
-            </section>
-          ))}
+          )}
 
-        {currentPage === 'readers-corner' && (
-          <ReadersCornerPage
-            stories={stories}
-            discussions={discussions}
-            focusStoryForm={focusStoryForm}
-            onClearFocusStoryForm={() => setFocusStoryForm(false)}
-            onAddDiscussion={handleAddDiscussion}
-            onOpenBook={setActiveBook}
-          />
-        )}
+          {currentPage === 'journal' && (
+            <JournalPage
+              activeArticleId={activeArticleId}
+              onSelectArticle={(id) => {
+                setActiveArticleId(id);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onOpenBook={setActiveBook}
+              onOpenBlog={() => navigate('blog')}
+            />
+          )}
 
-        {currentPage === 'our-story' && <OurStoryPage onNavigate={navigate} />}
+          {currentPage === 'blog' && <BlogListPage onOpenPost={handleOpenBlogPost} />}
 
-        {currentPage === 'contact' && <ContactPage />}
+          {currentPage === 'blog-post' &&
+            (activeBlogPost === null ? (
+              <PageLoader />
+            ) : activeBlogPost ? (
+              <BlogArticlePage
+                key={activeBlogPost.slug}
+                post={activeBlogPost}
+                onBackToBlog={() => navigate('blog')}
+                onOpenPost={handleOpenBlogPost}
+                onOpenBook={setActiveBook}
+                onNavigate={navigate}
+              />
+            ) : (
+              <NotFoundPage onNavigate={navigate} />
+            ))}
+
+          {currentPage === 'readers-corner' && (
+            <ReadersCornerPage
+              stories={stories}
+              discussions={discussions}
+              focusStoryForm={focusStoryForm}
+              onClearFocusStoryForm={() => setFocusStoryForm(false)}
+              onAddDiscussion={handleAddDiscussion}
+              onOpenBook={setActiveBook}
+            />
+          )}
+
+          {currentPage === 'our-story' && <OurStoryPage onNavigate={navigate} />}
+
+          {currentPage === 'contact' && <ContactPage />}
+
+          {currentPage === 'not-found' && <NotFoundPage onNavigate={navigate} />}
+        </Suspense>
       </main>
 
       <Footer onNavigate={navigate} />
 
-      <BookDetailModal
-        book={activeBook}
-        isSaved={activeBook ? savedBookIds.includes(activeBook.id) : false}
-        onToggleSave={handleToggleSaveBook}
-        onSelectMood={handleExploreMood}
-        onClose={() => setActiveBook(null)}
-      />
+      {activeBook && (
+        <Suspense fallback={null}>
+          <BookDetailModal
+            book={activeBook}
+            isSaved={savedBookIds.includes(activeBook.id)}
+            onToggleSave={handleToggleSaveBook}
+            onSelectMood={handleExploreMood}
+            onClose={() => setActiveBook(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

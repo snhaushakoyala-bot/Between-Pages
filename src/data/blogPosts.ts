@@ -1,6 +1,6 @@
-import cozyReadingNookImg from '../assets/images/blog_cozy_reading_nook_1797389220923.jpg';
-import vintageBookshelfImg from '../assets/images/blog_vintage_bookshelf_1797389222932.jpg';
-import readingCircleTableImg from '../assets/images/blog_reading_circle_table_1797389222651.jpg';
+import cozyReadingNookImg from '../assets/images/blog_cozy_reading_nook.webp';
+import vintageBookshelfImg from '../assets/images/blog_vintage_bookshelf.webp';
+import readingCircleTableImg from '../assets/images/blog_reading_circle_table.webp';
 import type { BlogPost } from '../types/blog';
 
 export const BLOG_POSTS: BlogPost[] = [

@@ -1,0 +1,58 @@
+{
+  "siteName": "Between Pages",
+  "pages": {
+    "/": {
+      "title": "Between Pages – Vintage-Inspired Online Bookstore",
+      "description": "Explore Between Pages, a vintage-inspired online bookstore for curated book recommendations, fiction books, essays, and a warm reading community of book lovers.",
+      "breadcrumb": "Home",
+      "robots": "index, follow"
+    },
+    "/discover": {
+      "title": "Best Books to Read & Fiction Books | Between Pages",
+      "description": "Discover the best books to read across fiction books, classics, romance, mystery, fantasy, and poetry, with curated book recommendations tailored to every mood.",
+      "breadcrumb": "Discover",
+      "robots": "index, follow"
+    },
+    "/journal": {
+      "title": "Reading Journal & Book Notes | Between Pages",
+      "description": "Read Between the Lines, our literary journal with thoughtful book recommendations, author reflections, and curated books for readers seeking quiet discovery.",
+      "breadcrumb": "The Reading Journal",
+      "robots": "index, follow"
+    },
+    "/blog": {
+      "title": "Between Pages Literary Blog – Essays & Reading Life",
+      "description": "Browse the Between Pages literary blog for book lovers, with long-form essays on developing a reading habit, the benefits of reading books, and classic fiction.",
+      "breadcrumb": "Blog",
+      "robots": "index, follow"
+    },
+    "/readers-corner": {
+      "title": "Reading Community & Book Lovers | Between Pages",
+      "description": "Join our welcoming reading community for book lovers. Explore Book of the Month, Reading Circle discussions, curated picks, and inspiring stories from readers.",
+      "breadcrumb": "Reader's Corner",
+      "robots": "index, follow"
+    },
+    "/our-story": {
+      "title": "Our Story – Between Pages Online Bookstore",
+      "description": "Discover the story behind Between Pages, a vintage-inspired online bookstore built for book lovers seeking meaningful discovery, curated shelves, and community.",
+      "breadcrumb": "Our Story",
+      "robots": "index, follow"
+    },
+    "/contact": {
+      "title": "Contact Between Pages – Online Bookstore Desk",
+      "description": "Contact the Between Pages online bookstore desk with book recommendations, Reading Circle questions, reader notes, or literary collaboration ideas for our team.",
+      "breadcrumb": "Contact",
+      "robots": "index, follow"
+    }
+  },
+  "legacyRedirects": {
+    "/home": "/",
+    "/blog/art-of-slow-reading-building-a-cosy-ritual": "/blog/how-to-develop-a-reading-habit",
+    "/blog/why-vintage-bookstores-and-classic-literature-endure": "/blog/benefits-of-reading-books",
+    "/blog/how-to-start-a-thoughtful-reading-circle": "/blog/start-a-reading-community"
+  },
+  "notFound": {
+    "title": "Page Not Found – Between Pages",
+    "description": "The page you requested could not be found at Between Pages. Return home, discover curated fiction books, or explore essays in our literary blog.",
+    "robots": "noindex, follow"
+  }
+}

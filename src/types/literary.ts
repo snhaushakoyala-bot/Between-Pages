@@ -6,7 +6,8 @@ export type PageRoute =
   | 'blog-post'
   | 'readers-corner'
   | 'our-story'
-  | 'contact';
+  | 'contact'
+  | 'not-found';
 
 export type Genre =
   | 'Romance'
