@@ -9,22 +9,22 @@
     {
       "source": "/home",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/art-of-slow-reading-building-a-cosy-ritual",
       "destination": "/blog/how-to-develop-a-reading-habit",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/why-vintage-bookstores-and-classic-literature-endure",
       "destination": "/blog/benefits-of-reading-books",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/how-to-start-a-thoughtful-reading-circle",
       "destination": "/blog/start-a-reading-community",
-      "permanent": true
+      "statusCode": 301
     }
   ],
   "rewrites": [

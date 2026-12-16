@@ -15,7 +15,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const seoMeta = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'src/data/seoMeta.json'), 'utf8'));
-const LEGACY_REDIRECTS: Record<string, string> = seoMeta.legacyRedirects;
+const LEGACY_REDIRECTS: Record<string, string> = seoMeta.legacyRedirects || {};
+const TEMPORARY_REDIRECTS: Record<string, string> = seoMeta.temporaryRedirects || {};
+const GONE_PATHS: ReadonlySet<string> = new Set<string>(seoMeta.gonePaths || []);
 
 function isAssetOrInternalPath(reqPath: string): boolean {
   return (
@@ -40,23 +42,76 @@ function getRequestOrigin(req: Request): string {
   return `${proto === 'https' ? 'https' : 'http'}://${host}`;
 }
 
+function resolveFinalRedirect(
+  startPath: string,
+  map: Record<string, string>
+): string | null {
+  const direct = map[startPath];
+  if (!direct) return null;
+  let target = direct;
+  const visited = new Set<string>([startPath]);
+  while (map[target] && !visited.has(target)) {
+    visited.add(target);
+    target = map[target];
+  }
+  return target === startPath ? null : target;
+}
+
 async function startServer() {
   const app = express();
   mountApiRoutes(app);
 
-  // Permanent 301 redirects for legacy routes & old blog slugs
+  const blogPosts = await loadBlogPostsFromSource(__dirname);
+  const blogPostMap = new Map(blogPosts.map((p: { slug: string }) => [p.slug, p]));
+
+  const isKnownCanonicalRoute = (cleanPath: string): boolean => {
+    if (Object.prototype.hasOwnProperty.call(seoMeta.pages, cleanPath)) return true;
+    if (cleanPath.startsWith('/blog/')) {
+      const slug = cleanPath.slice('/blog/'.length).toLowerCase();
+      return blogPostMap.has(slug);
+    }
+    return false;
+  };
+
+  // HTTP status handler for 301 permanent redirects, 302 temporary redirects,
+  // trailing-slash canonicalisation (single hop, zero loops), and 410 Gone paths.
   app.use((req: Request, res: Response, next: NextFunction) => {
-    const cleanPath = req.path.replace(/\/+$/, '') || '/';
-    const target = LEGACY_REDIRECTS[cleanPath];
-    if (target) {
-      res.redirect(301, target);
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      next();
       return;
     }
+    if (isAssetOrInternalPath(req.path)) {
+      next();
+      return;
+    }
+
+    const cleanPath = req.path.replace(/\/+$/, '') || '/';
+    const queryIndex = req.originalUrl.indexOf('?');
+    const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
+
+    // 1. Permanently moved URLs -> single-hop HTTP 301
+    const permTarget = resolveFinalRedirect(cleanPath, LEGACY_REDIRECTS);
+    if (permTarget) {
+      res.redirect(301, `${permTarget}${query}`);
+      return;
+    }
+
+    // 2. Temporarily moved URLs -> single-hop HTTP 302
+    const tempTarget = resolveFinalRedirect(cleanPath, TEMPORARY_REDIRECTS);
+    if (tempTarget) {
+      res.redirect(302, `${tempTarget}${query}`);
+      return;
+    }
+
+    // 3. Canonical trailing-slash normalization for known pages -> HTTP 301
+    if (req.path.length > 1 && req.path.endsWith('/') && isKnownCanonicalRoute(cleanPath)) {
+      res.redirect(301, `${cleanPath}${query}`);
+      return;
+    }
+
     next();
   });
 
-  const blogPosts = await loadBlogPostsFromSource(__dirname);
-  const blogPostMap = new Map(blogPosts.map((p: { slug: string }) => [p.slug, p]));
   const isProd = process.env.NODE_ENV === 'production';
 
   if (!isProd) {
@@ -67,7 +122,7 @@ async function startServer() {
     });
     app.use(vite.middlewares);
 
-    // SSR metadata injection & real HTTP 404 for unknown routes in dev
+    // SSR metadata injection & genuine HTTP 404/410 responses in dev
     app.get('*', async (req: Request, res: Response, next: NextFunction) => {
       if (isAssetOrInternalPath(req.path)) {
         next();
@@ -79,7 +134,29 @@ async function startServer() {
       const rawHtml = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf8');
       const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
 
-      const pageMeta = (seoMeta.pages as Record<string, { title: string; description: string; breadcrumb: string; robots: string }>)[cleanPath];
+      // Permanently deleted URLs -> HTTP 410 Gone
+      if (GONE_PATHS.has(cleanPath)) {
+        const goneHtml = injectSeoIntoHtml(transformed, {
+          title: 'Page Removed – Between Pages',
+          description:
+            'This page has been permanently removed from Between Pages. Visit our homepage, Discover shelves, or Literary Blog to continue reading.',
+          robots: 'noindex, nofollow',
+          ogType: 'website',
+          jsonLdScripts: [],
+        });
+        res
+          .status(410)
+          .set({ 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow' })
+          .end(goneHtml);
+        return;
+      }
+
+      const pageMeta = (
+        seoMeta.pages as Record<
+          string,
+          { title: string; description: string; breadcrumb: string; robots: string }
+        >
+      )[cleanPath];
       if (pageMeta) {
         const html = injectSeoIntoHtml(transformed, {
           title: pageMeta.title,
@@ -136,7 +213,7 @@ async function startServer() {
         }
       }
 
-      // True HTTP 404 for unknown URLs
+      // Genuine HTTP 404 Not Found (never redirects to /)
       const notFoundHtml = injectSeoIntoHtml(transformed, {
         title: seoMeta.notFound.title,
         description: seoMeta.notFound.description,
@@ -144,25 +221,35 @@ async function startServer() {
         ogType: 'website',
         jsonLdScripts: [],
       });
-      res.status(404).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(notFoundHtml);
+      res
+        .status(404)
+        .set({ 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, follow' })
+        .end(notFoundHtml);
     });
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    app.use(express.static(distDir, { redirect: false }));
 
     app.get('*', (req: Request, res: Response) => {
       if (isAssetOrInternalPath(req.path)) {
-        res.status(404).send('Not found');
+        res.status(404).set({ 'X-Robots-Tag': 'noindex, follow' }).send('Not found');
         return;
       }
 
       const cleanPath = req.path.replace(/\/+$/, '') || '/';
-      const isKnownPage = Object.prototype.hasOwnProperty.call(seoMeta.pages, cleanPath);
-      const isKnownBlog =
-        cleanPath.startsWith('/blog/') &&
-        blogPostMap.has(cleanPath.slice('/blog/'.length).toLowerCase());
 
-      if (isKnownPage || isKnownBlog) {
+      if (GONE_PATHS.has(cleanPath)) {
+        const notFoundPath = path.resolve(distDir, '404.html');
+        res.status(410).set({ 'X-Robots-Tag': 'noindex, nofollow' });
+        if (fs.existsSync(notFoundPath)) {
+          res.sendFile(notFoundPath);
+        } else {
+          res.send('This page has been permanently removed.');
+        }
+        return;
+      }
+
+      if (isKnownCanonicalRoute(cleanPath)) {
         const filePath =
           cleanPath === '/'
             ? path.resolve(distDir, 'index.html')
@@ -174,10 +261,11 @@ async function startServer() {
       }
 
       const notFoundPath = path.resolve(distDir, '404.html');
+      res.status(404).set({ 'X-Robots-Tag': 'noindex, follow' });
       if (fs.existsSync(notFoundPath)) {
-        res.status(404).sendFile(notFoundPath);
+        res.sendFile(notFoundPath);
       } else {
-        res.status(404).send('Page not found');
+        res.send('Page not found');
       }
     });
   }
