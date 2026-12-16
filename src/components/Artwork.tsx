@@ -311,119 +311,79 @@ export const HeroLettersIllustration: React.FC = () => {
 interface BookCoverPlateProps {
   book: Book;
   size?: 'sm' | 'md' | 'lg';
+  priority?: boolean;
+  tone?: 'light' | 'dark';
   className?: string;
 }
 
 export const BookCoverPlate: React.FC<BookCoverPlateProps> = ({
   book,
   size = 'md',
+  priority = false,
+  tone = 'light',
   className = '',
 }) => {
-  const { bg, accent, text, motif } = book.coverPalette;
+  const [imageFailed, setImageFailed] = React.useState(false);
+
+  React.useEffect(() => {
+    setImageFailed(false);
+  }, [book.coverImage]);
+
+  const showPlaceholder = !book.coverImage || imageFailed;
+  const altText = book.coverAlt || `Book cover of ${book.title} by ${book.author}`;
+
   const titleSizes = {
-    sm: 'text-sm leading-snug',
-    md: 'text-base sm:text-lg leading-snug',
-    lg: 'text-xl sm:text-2xl leading-tight',
+    sm: 'text-xs leading-snug',
+    md: 'text-sm sm:text-base leading-snug',
+    lg: 'text-lg sm:text-xl leading-tight',
   }[size];
 
   const authorSizes = {
-    sm: 'text-[10px]',
-    md: 'text-xs',
-    lg: 'text-sm',
+    sm: 'text-[10px] leading-tight',
+    md: 'text-xs leading-snug',
+    lg: 'text-sm leading-snug',
   }[size];
 
-  return (
-    <div
-      className={`relative aspect-[3/4] w-full overflow-hidden select-none shadow-[0_10px_24px_rgba(44,29,34,0.16)] transition-transform duration-300 ${className}`}
-      style={{ backgroundColor: bg, color: text }}
-      role="img"
-      aria-label={`Book cover for ${book.title} by ${book.author}, ${book.genre}`}
-    >
-      {/* Subtle spine crease */}
+  const frameBorder =
+    tone === 'dark' ? 'border-[#E2C391]/30' : 'border-[#542536]/15';
+
+  if (showPlaceholder) {
+    return (
       <div
-        aria-hidden="true"
-        className="absolute inset-y-0 left-0 w-3 pointer-events-none"
-        style={{
-          background:
-            'linear-gradient(90deg, rgba(255,255,255,0.14) 0%, rgba(0,0,0,0.22) 55%, rgba(255,255,255,0.04) 100%)',
-        }}
-      />
-
-      {/* Gilded outer rule */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-2.5 border pointer-events-none"
-        style={{ borderColor: accent, opacity: 0.45 }}
-      />
-
-      {/* Motif Illustration */}
-      <div className="relative h-full flex flex-col justify-between p-4 pl-5 sm:p-5 sm:pl-6">
-        <div className="flex items-center justify-between text-[10px] tracking-[0.18em] uppercase opacity-80">
-          <span className="truncate">{book.genre}</span>
-          <span className="tabular-nums">{book.year}</span>
-        </div>
-
-        <div className="my-auto py-2 flex flex-col items-center text-center">
-          <svg
-            viewBox="0 0 80 48"
-            className="w-12 h-8 mb-3 opacity-85"
-            aria-hidden="true"
-          >
-            {motif === 'botanical' && (
-              <g stroke={accent} strokeWidth="1.4" fill="none">
-                <path d="M40 44 Q40 22 40 6" />
-                <ellipse cx="30" cy="24" rx="7" ry="3.2" transform="rotate(-28 30 24)" />
-                <ellipse cx="50" cy="24" rx="7" ry="3.2" transform="rotate(28 50 24)" />
-                <ellipse cx="32" cy="14" rx="5.5" ry="2.6" transform="rotate(-24 32 14)" />
-                <ellipse cx="48" cy="14" rx="5.5" ry="2.6" transform="rotate(24 48 14)" />
-              </g>
-            )}
-            {motif === 'celestial' && (
-              <g stroke={accent} strokeWidth="1.3" fill="none">
-                <circle cx="40" cy="24" r="14" />
-                <path d="M44 12 A11 11 0 1 0 44 36 A8 8 0 1 1 44 12 Z" fill={accent} opacity="0.35" />
-                <circle cx="58" cy="14" r="1.5" fill={accent} />
-                <circle cx="22" cy="34" r="1.5" fill={accent} />
-              </g>
-            )}
-            {motif === 'epistolary' && (
-              <g stroke={accent} strokeWidth="1.3" fill="none">
-                <rect x="16" y="10" width="48" height="28" rx="1" />
-                <path d="M16 10 L40 26 L64 10" />
-                <circle cx="40" cy="25" r="3.2" fill={accent} />
-              </g>
-            )}
-            {motif === 'labyrinth' && (
-              <g stroke={accent} strokeWidth="1.3" fill="none">
-                <rect x="20" y="6" width="40" height="36" />
-                <rect x="27" y="13" width="26" height="22" />
-                <path d="M34 35 V20 H46 V28" />
-              </g>
-            )}
-            {motif === 'archival-frame' && (
-              <g stroke={accent} strokeWidth="1.3" fill="none">
-                <path d="M20 10 H60 M24 38 H56" />
-                <path d="M40 6 L45 24 L40 42 L35 24 Z" />
-              </g>
-            )}
-            {motif === 'crest' && (
-              <g stroke={accent} strokeWidth="1.3" fill="none">
-                <path d="M24 10 H56 V24 C56 34 40 42 40 42 C40 42 24 34 24 24 Z" />
-                <line x1="40" y1="15" x2="40" y2="33" />
-                <line x1="32" y1="22" x2="48" y2="22" />
-              </g>
-            )}
-          </svg>
-
-          <p className={`font-serif font-semibold tracking-tight ${titleSizes}`}>
+        className={`relative aspect-[2/3] w-full overflow-hidden border border-[#542536]/20 bg-[#FAF5EC] text-[#2C1D22] shadow-[0_6px_16px_rgba(44,29,34,0.1)] flex flex-col justify-between p-3 sm:p-4 text-center ${className}`}
+        role="img"
+        aria-label={altText}
+      >
+        <p className="text-[10px] tracking-[0.12em] uppercase text-[#7A582C] leading-tight break-words">
+          {book.genre}
+        </p>
+        <div className="my-auto py-2">
+          <p className={`font-serif font-semibold text-[#542536] break-words ${titleSizes}`}>
             {book.title}
           </p>
         </div>
-
-        <div className="pt-2 border-t text-center" style={{ borderColor: `${accent}55` }}>
-          <p className={`tracking-wide opacity-90 truncate ${authorSizes}`}>{book.author}</p>
+        <div className="pt-2 border-t border-[#542536]/15">
+          <p className={`text-[#644E54] break-words ${authorSizes}`}>{book.author}</p>
         </div>
       </div>
+    );
+  }
+
+  return (
+    <div
+      className={`relative aspect-[2/3] w-full flex items-center justify-center transition-transform duration-300 ${className}`}
+    >
+      <img
+        src={book.coverImage}
+        alt={altText}
+        width={book.coverWidth ?? 320}
+        height={book.coverHeight ?? 480}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : undefined}
+        decoding="async"
+        onError={() => setImageFailed(true)}
+        className={`max-w-full max-h-full w-auto h-auto object-contain block border shadow-[0_8px_18px_rgba(44,29,34,0.16)] ${frameBorder}`}
+      />
     </div>
   );
 };
@@ -434,20 +394,18 @@ export const GenreStackDisplay: React.FC<{ genre: Genre; books: Book[] }> = ({
 }) => {
   const sample = books.slice(0, 2);
   return (
-    <div className="relative h-44 w-full bg-[#FAF5EC] border border-[#542536]/12 flex items-center justify-center overflow-hidden px-4">
-      <div className="relative flex items-end justify-center gap-3">
-        {sample[0] && (
-          <div className="w-24 -rotate-3 transition-transform duration-300 group-hover:-rotate-6 group-hover:-translate-y-1">
-            <BookCoverPlate book={sample[0]} size="sm" />
+    <div className="relative h-48 sm:h-52 w-full bg-[#FAF5EC] border-b border-[#542536]/12 flex items-center justify-center overflow-hidden px-4 py-5">
+      <div className="flex items-center justify-center gap-4">
+        {sample.map((book) => (
+          <div
+            key={book.id}
+            className="w-[100px] sm:w-[106px] shrink-0 transition-transform duration-300 group-hover:-translate-y-1"
+          >
+            <BookCoverPlate book={book} size="sm" />
           </div>
-        )}
-        {sample[1] && (
-          <div className="w-24 rotate-3 translate-y-1 transition-transform duration-300 group-hover:rotate-6 group-hover:-translate-y-1">
-            <BookCoverPlate book={sample[1]} size="sm" />
-          </div>
-        )}
+        ))}
       </div>
-      <span className="sr-only">{genre} visual book display</span>
+      <span className="sr-only">{genre} book covers</span>
     </div>
   );
 };

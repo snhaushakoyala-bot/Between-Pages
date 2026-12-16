@@ -54,6 +54,10 @@ export interface Book {
   isFeaturedRead?: boolean;
   isBookOfTheMonth?: boolean;
   externalUrl: string;
+  coverImage?: string;
+  coverAlt?: string;
+  coverWidth?: number;
+  coverHeight?: number;
   coverPalette: {
     bg: string;
     accent: string;

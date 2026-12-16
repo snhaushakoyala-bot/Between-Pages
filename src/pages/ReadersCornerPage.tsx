@@ -220,9 +220,14 @@ export const ReadersCornerPage: React.FC<ReadersCornerPageProps> = ({
             <button
               type="button"
               onClick={() => onOpenBook(bookOfTheMonth)}
-              className="w-40 sm:w-44 shrink-0 mx-auto sm:mx-0"
+              className="w-36 sm:w-44 shrink-0 mx-auto sm:mx-0 group"
             >
-              <BookCoverPlate book={bookOfTheMonth} size="md" />
+              <BookCoverPlate
+                book={bookOfTheMonth}
+                size="md"
+                tone="dark"
+                className="group-hover:-translate-y-1"
+              />
             </button>
             <div className="space-y-4">
               <p className="text-xs tracking-[0.18em] uppercase text-[#E2C391]">

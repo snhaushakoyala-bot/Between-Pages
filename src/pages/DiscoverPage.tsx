@@ -243,7 +243,7 @@ export const DiscoverPage: React.FC<DiscoverPageProps> = ({
                       onClick={() => onOpenBook(book)}
                       className="block w-full group"
                     >
-                      <div className="max-w-[180px] mx-auto transition-transform duration-300 group-hover:-translate-y-1">
+                      <div className="max-w-[172px] w-full mx-auto transition-transform duration-300 group-hover:-translate-y-1">
                         <BookCoverPlate book={book} size="md" />
                       </div>
                     </button>

@@ -282,7 +282,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     onClick={() => onOpenBook(book)}
                     className="block w-full text-left group"
                   >
-                    <div className="max-w-[180px] mx-auto transition-transform duration-300 group-hover:-translate-y-1">
+                    <div className="max-w-[172px] w-full mx-auto transition-transform duration-300 group-hover:-translate-y-1">
                       <BookCoverPlate book={book} size="md" />
                     </div>
                   </button>
@@ -530,9 +530,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenBook(bookOfTheMonth)}
-                    className="w-28 shrink-0"
+                    className="w-28 sm:w-32 shrink-0 group"
                   >
-                    <BookCoverPlate book={bookOfTheMonth} size="sm" />
+                    <BookCoverPlate
+                      book={bookOfTheMonth}
+                      size="sm"
+                      tone="dark"
+                      className="group-hover:-translate-y-1"
+                    />
                   </button>
                   <div className="space-y-2">
                     <h3 className="font-serif text-2xl font-semibold">{bookOfTheMonth.title}</h3>

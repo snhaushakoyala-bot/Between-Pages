@@ -7,6 +7,22 @@ import type {
   Mood,
   ReadingCircleTopic,
 } from '../types/literary';
+import coverPersuasion from '../assets/covers/persuasion.webp';
+import coverPiranesi from '../assets/covers/piranesi.webp';
+import coverShadowOfTheWind from '../assets/covers/shadow-of-the-wind.webp';
+import cover84CharingCross from '../assets/covers/84-charing-cross-road.webp';
+import coverSecretHistory from '../assets/covers/the-secret-history.webp';
+import coverDevotions from '../assets/covers/devotions.webp';
+import coverWintering from '../assets/covers/wintering.webp';
+import coverNightCircus from '../assets/covers/the-night-circus.webp';
+import coverJaneEyre from '../assets/covers/jane-eyre.webp';
+import coverFourThousandWeeks from '../assets/covers/four-thousand-weeks.webp';
+import coverWhiteNights from '../assets/covers/white-nights.webp';
+import coverGiovannisRoom from '../assets/covers/giovannis-room.webp';
+import coverRebecca from '../assets/covers/rebecca.webp';
+import coverAriel from '../assets/covers/ariel.webp';
+import coverLettersToAYoungPoet from '../assets/covers/letters-to-a-young-poet.webp';
+import coverNightSkyWithExitWounds from '../assets/covers/night-sky-with-exit-wounds.webp';
 
 export const GENRES: Genre[] = [
   'Romance',
@@ -72,6 +88,10 @@ export const BOOKS: Book[] = [
     isSundayShelf: true,
     isFeaturedRead: true,
     externalUrl: 'https://openlibrary.org/search?q=Persuasion+Jane+Austen',
+    coverImage: coverPersuasion,
+    coverAlt: 'Book cover of Persuasion by Jane Austen (Oxford World’s Classics edition)',
+    coverWidth: 328,
+    coverHeight: 499,
     coverPalette: {
       bg: '#542536',
       accent: '#D4AF7A',
@@ -99,6 +119,10 @@ export const BOOKS: Book[] = [
     isSundayShelf: true,
     isBookOfTheMonth: true,
     externalUrl: 'https://openlibrary.org/search?q=Piranesi+Susanna+Clarke',
+    coverImage: coverPiranesi,
+    coverAlt: 'Book cover of Piranesi by Susanna Clarke (Bloomsbury edition)',
+    coverWidth: 353,
+    coverHeight: 500,
     coverPalette: {
       bg: '#2A3A3A',
       accent: '#C9A875',
@@ -125,6 +149,10 @@ export const BOOKS: Book[] = [
     quote: 'Every book, every volume you see here, has a soul. The soul of the person who wrote it and of those who read it and lived and dreamed with it.',
     isFeaturedRead: true,
     externalUrl: 'https://openlibrary.org/search?q=The+Shadow+of+the+Wind+Carlos+Ruiz+Zafon',
+    coverImage: coverShadowOfTheWind,
+    coverAlt: 'Book cover of The Shadow of the Wind by Carlos Ruiz Zafón',
+    coverWidth: 310,
+    coverHeight: 500,
     coverPalette: {
       bg: '#3B2322',
       accent: '#B28A55',
@@ -151,6 +179,10 @@ export const BOOKS: Book[] = [
     quote: 'If you happen to pass by 84 Charing Cross Road, kiss it for me. I owe it so much.',
     isSundayShelf: true,
     externalUrl: 'https://openlibrary.org/search?q=84+Charing+Cross+Road+Helene+Hanff',
+    coverImage: cover84CharingCross,
+    coverAlt: 'Book cover of 84, Charing Cross Road by Helene Hanff',
+    coverWidth: 322,
+    coverHeight: 500,
     coverPalette: {
       bg: '#6B362E',
       accent: '#E2C391',
@@ -175,6 +207,10 @@ export const BOOKS: Book[] = [
     quote: 'Beauty is terror. Whatever we call beautiful, we quiver before it.',
     isFeaturedRead: true,
     externalUrl: 'https://openlibrary.org/search?q=The+Secret+History+Donna+Tartt',
+    coverImage: coverSecretHistory,
+    coverAlt: 'Book cover of The Secret History by Donna Tartt',
+    coverWidth: 308,
+    coverHeight: 475,
     coverPalette: {
       bg: '#232026',
       accent: '#C9A875',
@@ -201,6 +237,10 @@ export const BOOKS: Book[] = [
     quote: 'Tell me, what is it you plan to do with your one wild and precious life?',
     isSundayShelf: true,
     externalUrl: 'https://openlibrary.org/search?q=Devotions+Mary+Oliver',
+    coverImage: coverDevotions,
+    coverAlt: 'Book cover of Devotions: The Selected Poems of Mary Oliver by Mary Oliver',
+    coverWidth: 326,
+    coverHeight: 500,
     coverPalette: {
       bg: '#3B4A38',
       accent: '#D4AF7A',
@@ -225,6 +265,10 @@ export const BOOKS: Book[] = [
     quote: 'Plants and animals don’t fight the winter; they don’t pretend it’s not happening and attempt to carry on living the same lives that they lived in the summer.',
     isFeaturedRead: true,
     externalUrl: 'https://openlibrary.org/search?q=Wintering+Katherine+May',
+    coverImage: coverWintering,
+    coverAlt: 'Book cover of Wintering: The Power of Rest and Retreat in Difficult Times by Katherine May',
+    coverWidth: 265,
+    coverHeight: 400,
     coverPalette: {
       bg: '#384654',
       accent: '#D8BA8C',
@@ -248,6 +292,10 @@ export const BOOKS: Book[] = [
       'Pure sensory enchantment—lush prose written for readers who want to linger inside candlelit corridors.',
     quote: 'The circus arrives without warning. No announcements precede it. It is simply there, when yesterday it was not.',
     externalUrl: 'https://openlibrary.org/search?q=The+Night+Circus+Erin+Morgenstern',
+    coverImage: coverNightCircus,
+    coverAlt: 'Book cover of The Night Circus by Erin Morgenstern',
+    coverWidth: 326,
+    coverHeight: 500,
     coverPalette: {
       bg: '#1F1B20',
       accent: '#D4AF7A',
@@ -271,6 +319,10 @@ export const BOOKS: Book[] = [
       'Jane’s insistence on dignity and emotional honesty feels startlingly contemporary nearly two centuries later.',
     quote: 'I am no bird; and no net ensnares me: I am a free human being with an independent will.',
     externalUrl: 'https://openlibrary.org/search?q=Jane+Eyre+Charlotte+Bronte',
+    coverImage: coverJaneEyre,
+    coverAlt: 'Book cover of Jane Eyre by Charlotte Brontë (Penguin Classics edition)',
+    coverWidth: 323,
+    coverHeight: 500,
     coverPalette: {
       bg: '#4A2431',
       accent: '#C9A875',
@@ -294,6 +346,10 @@ export const BOOKS: Book[] = [
       'Refreshingly humane personal growth—it gives readers permission to read slowly and choose deeply.',
     quote: 'The real measure of any time management technique is whether or not it helps you neglect the right things.',
     externalUrl: 'https://openlibrary.org/search?q=Four+Thousand+Weeks+Oliver+Burkeman',
+    coverImage: coverFourThousandWeeks,
+    coverAlt: 'Book cover of Four Thousand Weeks: Time Management for Mortals by Oliver Burkeman',
+    coverWidth: 325,
+    coverHeight: 500,
     coverPalette: {
       bg: '#5B4636',
       accent: '#E2C391',
@@ -317,6 +373,10 @@ export const BOOKS: Book[] = [
       'Small enough to fit in a coat pocket, yet achingly resonant for anyone who has ever lived partly in their imagination.',
     quote: 'My God, a whole moment of happiness! Is that too little for the whole of a man’s life?',
     externalUrl: 'https://openlibrary.org/search?q=White+Nights+Fyodor+Dostoevsky',
+    coverImage: coverWhiteNights,
+    coverAlt: 'Book cover of White Nights by Fyodor Dostoevsky (Penguin Little Black Classics edition)',
+    coverWidth: 345,
+    coverHeight: 500,
     coverPalette: {
       bg: '#2A3342',
       accent: '#D4AF7A',
@@ -340,6 +400,10 @@ export const BOOKS: Book[] = [
       'Every sentence is sculpted with unforgettable precision—an essential portrait of longing and self-reckoning.',
     quote: 'People can’t, unhappily, invent their mooring posts, their lovers and their friends, anymore than they can invent their parents.',
     externalUrl: 'https://openlibrary.org/search?q=Giovannis+Room+James+Baldwin',
+    coverImage: coverGiovannisRoom,
+    coverAlt: 'Book cover of Giovanni’s Room by James Baldwin',
+    coverWidth: 297,
+    coverHeight: 475,
     coverPalette: {
       bg: '#4E2C27',
       accent: '#D8BA8C',
@@ -363,6 +427,10 @@ export const BOOKS: Book[] = [
       'The gold standard of atmospheric suspense. Few opening lines have cast so durable a spell.',
     quote: 'Last night I dreamt I went to Manderley again.',
     externalUrl: 'https://openlibrary.org/search?q=Rebecca+Daphne+du+Maurier',
+    coverImage: coverRebecca,
+    coverAlt: 'Book cover of Rebecca by Daphne du Maurier (Virago Modern Classics edition)',
+    coverWidth: 318,
+    coverHeight: 500,
     coverPalette: {
       bg: '#2B3A35',
       accent: '#C9A875',
@@ -386,6 +454,10 @@ export const BOOKS: Book[] = [
       'Read aloud, these poems remind you how sharp and musical English syllables can become.',
     quote: 'And I / Am the arrow, / The dew that flies / Suicidal, at one with the drive / Into the red / Eye, the cauldron of morning.',
     externalUrl: 'https://openlibrary.org/search?q=Ariel+Sylvia+Plath',
+    coverImage: coverAriel,
+    coverAlt: 'Book cover of Ariel: The Restored Edition by Sylvia Plath',
+    coverWidth: 331,
+    coverHeight: 500,
     coverPalette: {
       bg: '#542536',
       accent: '#E2C391',
@@ -409,6 +481,10 @@ export const BOOKS: Book[] = [
       'Essential bedside reading for writers, artists, and anyone standing at a creative crossroads.',
     quote: 'Be patient toward all that is unsolved in your heart and try to love the questions themselves.',
     externalUrl: 'https://openlibrary.org/search?q=Letters+to+a+Young+Poet+Rilke',
+    coverImage: coverLettersToAYoungPoet,
+    coverAlt: 'Book cover of Letters to a Young Poet by Rainer Maria Rilke',
+    coverWidth: 285,
+    coverHeight: 500,
     coverPalette: {
       bg: '#654F3B',
       accent: '#F2E8D8',
@@ -432,6 +508,10 @@ export const BOOKS: Book[] = [
       'Every line lands softly and stays long after the page turns.',
     quote: 'Because the sunset, like survival, exists only on the verge of its own disappearing.',
     externalUrl: 'https://openlibrary.org/search?q=Night+Sky+with+Exit+Wounds+Ocean+Vuong',
+    coverImage: coverNightSkyWithExitWounds,
+    coverAlt: 'Book cover of Night Sky with Exit Wounds by Ocean Vuong',
+    coverWidth: 304,
+    coverHeight: 500,
     coverPalette: {
       bg: '#232B3A',
       accent: '#D4AF7A',

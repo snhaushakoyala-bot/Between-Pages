@@ -59,7 +59,7 @@ export const BookDetailModal: React.FC<BookDetailModalProps> = ({
 
         <div className="px-5 pb-7 pt-2 sm:px-10 sm:pb-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start">
           <div className="md:col-span-5 max-w-[240px] mx-auto md:max-w-none w-full">
-            <BookCoverPlate book={book} size="lg" />
+            <BookCoverPlate book={book} size="lg" priority />
             <div className="mt-4 pt-3 border-t border-[#542536]/15 flex items-center justify-between text-xs text-[#644E54]">
               <span>{book.genre}</span>
               <span className="tabular-nums">
