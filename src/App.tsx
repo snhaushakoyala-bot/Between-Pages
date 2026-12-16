@@ -42,23 +42,24 @@ const PAGE_META: Record<PageRoute, { title: string; description: string }> = {
   },
 };
 
-function parseHashPage(): PageRoute {
-  const hash = window.location.hash.replace('#', '').trim() as PageRoute;
-  if (
-    hash === 'home' ||
-    hash === 'discover' ||
-    hash === 'journal' ||
-    hash === 'readers-corner' ||
-    hash === 'our-story' ||
-    hash === 'contact'
-  ) {
-    return hash;
-  }
-  return 'home';
+const VALID_PAGES: ReadonlySet<string> = new Set<PageRoute>([
+  'home',
+  'discover',
+  'journal',
+  'readers-corner',
+  'our-story',
+  'contact',
+]);
+
+function parseHashPage(): PageRoute | null {
+  const hash = window.location.hash.replace('#', '').trim();
+  if (hash === '') return 'home';
+  if (VALID_PAGES.has(hash)) return hash as PageRoute;
+  return null;
 }
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageRoute>(() => parseHashPage());
+  const [currentPage, setCurrentPage] = useState<PageRoute>(() => parseHashPage() ?? 'home');
   const [selectedGenre, setSelectedGenre] = useState<Genre | 'All'>('All');
   const [selectedMood, setSelectedMood] = useState<Mood | 'All'>('All');
   const [activeArticleId, setActiveArticleId] = useState<string | null>(null);
@@ -87,13 +88,23 @@ export default function App() {
     }
   }, [currentPage]);
 
-  // Listen to browser hash navigation
+  // Listen to browser hash and history navigation (ignore non-page anchors like #sunday-shelf)
   useEffect(() => {
-    const onHashChange = () => {
-      setCurrentPage(parseHashPage());
+    const syncPageFromHash = () => {
+      const next = parseHashPage();
+      if (next) {
+        setCurrentPage(next);
+        if (next !== 'journal') {
+          setActiveArticleId(null);
+        }
+      }
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncPageFromHash);
+    window.addEventListener('popstate', syncPageFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncPageFromHash);
+      window.removeEventListener('popstate', syncPageFromHash);
+    };
   }, []);
 
   // Load community stories and Reading Circle notes from backend
@@ -113,12 +124,12 @@ export default function App() {
       .catch(() => {});
   }, []);
 
-  const navigate = useCallback((page: PageRoute) => {
+  const navigate = useCallback((page: PageRoute, preserveArticle = false) => {
     setCurrentPage(page);
     if (window.location.hash !== `#${page}`) {
       window.history.pushState(null, '', `#${page}`);
     }
-    if (page !== 'journal') {
+    if (!preserveArticle) {
       setActiveArticleId(null);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -145,7 +156,7 @@ export default function App() {
   const handleOpenArticle = useCallback(
     (articleId: string) => {
       setActiveArticleId(articleId);
-      navigate('journal');
+      navigate('journal', true);
     },
     [navigate]
   );
@@ -177,6 +188,14 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#F2E8D8] text-[#2C1D22]">
       <a
         href="#main-content"
+        onClick={(e) => {
+          e.preventDefault();
+          const main = document.getElementById('main-content');
+          if (main) {
+            main.focus({ preventScroll: false });
+            main.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }}
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#542536] focus:text-[#F2E8D8] focus:rounded"
       >
         Skip to content
@@ -184,7 +203,7 @@ export default function App() {
 
       <Header currentPage={currentPage} onNavigate={navigate} />
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {currentPage === 'home' && (
           <HomePage
             stories={stories}

@@ -250,7 +250,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                 <p className="text-sm text-[#2C1D22] leading-relaxed">{article.excerpt}</p>
               </div>
 
-              <div className="pt-4 border-t border-[#542536]/12 flex items-center justify-between text-xs text-[#644E54]">
+              <div className="pt-4 border-t border-[#542536]/12 flex flex-wrap items-center justify-between gap-2 text-xs text-[#644E54]">
                 <span>By {article.author}</span>
                 <button
                   type="button"

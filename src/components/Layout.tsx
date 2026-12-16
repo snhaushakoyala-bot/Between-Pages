@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import type { PageRoute } from '../types/literary';
 
@@ -23,9 +23,18 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
     onNavigate(page);
   };
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
     <header className="sticky top-0 z-40 bg-[#F2E8D8]/95 backdrop-blur-sm border-b border-[#542536]/15">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4 xl:gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#home"
@@ -41,7 +50,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
         {/* Zone 2: Concise single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#2C1D22]"
+          className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[#2C1D22]"
         >
           {NAV_ITEMS.map((item) => {
             const active = currentPage === item.page;
@@ -202,9 +211,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
     <footer className="bg-[#542536] text-[#F2E8D8] border-t border-[#B28A55]/30">
       <div className="max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#F2E8D8]/15">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#F2E8D8]/15">
           {/* Brand Logo & Tagline */}
-          <div className="md:col-span-4 space-y-3">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-3">
             <a
               href="#home"
               onClick={(e) => {
@@ -225,7 +234,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           {/* Page Links */}
-          <div className="md:col-span-2 space-y-3">
+          <div className="lg:col-span-2 space-y-3">
             <h3 className="font-serif text-sm font-semibold tracking-wide text-[#E2C391]">
               Explore
             </h3>
@@ -255,7 +264,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           {/* Contact & Social Links */}
-          <div className="md:col-span-2 space-y-3">
+          <div className="lg:col-span-2 space-y-3">
             <h3 className="font-serif text-sm font-semibold tracking-wide text-[#E2C391]">
               Connect
             </h3>
@@ -304,7 +313,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           {/* Newsletter Signup */}
-          <div className="md:col-span-4 space-y-3">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-3">
             <h3 className="font-serif text-lg font-medium text-[#F2E8D8]">
               A little letter for your inbox.
             </h3>
@@ -313,7 +322,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               Unsubscribe anytime.
             </p>
             <form onSubmit={handleSubscribe} className="space-y-3" noValidate>
-              <div className="flex flex-col sm:flex-row gap-2">
+              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2">
                 <label htmlFor="footer-newsletter-email" className="sr-only">
                   Email address
                 </label>

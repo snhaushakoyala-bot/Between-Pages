@@ -74,6 +74,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
               <a
                 href="#sunday-shelf"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('sunday-shelf')?.scrollIntoView({ behavior: 'smooth' });
+                }}
                 className="text-sm font-medium text-[#542536] border-b border-[#B28A55] pb-0.5 hover:text-[#3D1926] transition-colors"
               >
                 Visit The Sunday Shelf
@@ -449,7 +453,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <p className="text-sm text-[#2C1D22] leading-relaxed">{article.excerpt}</p>
                 </div>
 
-                <div className="pt-4 border-t border-[#542536]/12 flex items-center justify-between text-xs text-[#644E54]">
+                <div className="pt-4 border-t border-[#542536]/12 flex flex-wrap items-center justify-between gap-2 text-xs text-[#644E54]">
                   <span>
                     By {article.author} <span aria-hidden="true">·</span> {article.publishedDate}
                   </span>
@@ -509,11 +513,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <p className="text-xs tracking-[0.16em] uppercase text-[#E2C391]">
                   Book of the Month
                 </p>
-                <div className="flex gap-5 items-start">
+                <div className="flex flex-col sm:flex-row gap-5 items-start">
                   <button
                     type="button"
                     onClick={() => onOpenBook(bookOfTheMonth)}
-                    className="w-24 sm:w-28 shrink-0"
+                    className="w-28 shrink-0"
                   >
                     <BookCoverPlate book={bookOfTheMonth} size="sm" />
                   </button>
@@ -526,7 +530,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
                 </div>
               </div>
-              <div className="pt-4 border-t border-[#F2E8D8]/15 flex items-center justify-between gap-4">
+              <div className="pt-4 border-t border-[#F2E8D8]/15 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs text-[#F2E8D8]/80">
                   {READING_CIRCLE_TOPICS[0].schedule}
                 </span>

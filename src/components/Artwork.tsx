@@ -300,7 +300,7 @@ export const HeroLettersIllustration: React.FC = () => {
           </g>
         </svg>
       </div>
-      <figcaption className="mt-3 flex items-center justify-between text-xs text-[#644E54]">
+      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#644E54]">
         <span className="italic font-serif">Fig. 1 — Letters Between Pages, archival desk study</span>
         <span className="tabular-nums">Edition No. 01</span>
       </figcaption>
@@ -415,9 +415,9 @@ export const BookCoverPlate: React.FC<BookCoverPlateProps> = ({
             )}
           </svg>
 
-          <h4 className={`font-serif font-semibold tracking-tight ${titleSizes}`}>
+          <p className={`font-serif font-semibold tracking-tight ${titleSizes}`}>
             {book.title}
-          </h4>
+          </p>
         </div>
 
         <div className="pt-2 border-t text-center" style={{ borderColor: `${accent}55` }}>

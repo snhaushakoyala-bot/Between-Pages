@@ -20,11 +20,16 @@ export const BookDetailModal: React.FC<BookDetailModalProps> = ({
 }) => {
   useEffect(() => {
     if (!book) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
   }, [book, onClose]);
 
   if (!book) return null;
@@ -41,16 +46,18 @@ export const BookDetailModal: React.FC<BookDetailModalProps> = ({
         className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#FAF5EC] text-[#2C1D22] border border-[#542536]/20 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close book details"
-          className="sticky top-4 float-right mr-4 mt-4 z-10 inline-flex items-center justify-center w-10 h-10 rounded bg-[#F2E8D8] border border-[#542536]/20 text-[#542536] hover:bg-[#542536] hover:text-[#F2E8D8] transition-colors"
-        >
-          <X className="w-5 h-5" />
-        </button>
+        <div className="sticky top-0 z-10 flex justify-end px-4 pt-4 pointer-events-none">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close book details"
+            className="pointer-events-auto inline-flex items-center justify-center w-10 h-10 rounded bg-[#F2E8D8] border border-[#542536]/20 text-[#542536] hover:bg-[#542536] hover:text-[#F2E8D8] transition-colors shadow-sm"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
 
-        <div className="p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div className="px-6 pb-8 pt-2 sm:px-10 sm:pb-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           <div className="md:col-span-5 max-w-[240px] mx-auto md:max-w-none w-full">
             <BookCoverPlate book={book} size="lg" />
             <div className="mt-4 pt-3 border-t border-[#542536]/15 flex items-center justify-between text-xs text-[#644E54]">

@@ -171,6 +171,24 @@ function isValidEmail(email: string): boolean {
 
 export function mountApiRoutes(app: express.Express): void {
   app.use(express.json({ limit: '64kb' }));
+  app.use(
+    (
+      err: unknown,
+      _req: Request,
+      res: Response,
+      next: express.NextFunction
+    ) => {
+      if (
+        err instanceof SyntaxError &&
+        'status' in err &&
+        (err as { status?: number }).status === 400
+      ) {
+        res.status(400).json({ error: 'Invalid JSON request body.' });
+        return;
+      }
+      next(err);
+    }
+  );
 
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ ok: true });

@@ -265,7 +265,7 @@ export const ReadersCornerPage: React.FC<ReadersCornerPageProps> = ({
                 if (!book) return null;
                 return (
                   <div key={item.id} className="pt-4 first:pt-0 space-y-1.5">
-                    <div className="flex items-center justify-between text-xs text-[#644E54]">
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[#644E54]">
                       <span>
                         {item.readerName} <span aria-hidden="true">·</span> {item.readerRole}
                       </span>
@@ -372,7 +372,7 @@ export const ReadersCornerPage: React.FC<ReadersCornerPageProps> = ({
                         key={note.id}
                         className="bg-[#FAF5EC] border border-[#542536]/12 p-4 space-y-1.5"
                       >
-                        <div className="flex items-center justify-between text-xs text-[#644E54]">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#644E54]">
                           <span className="font-medium text-[#542536]">{note.readerName}</span>
                           <span>
                             {new Date(note.createdAt).toLocaleDateString('en-US', {
@@ -469,27 +469,36 @@ export const ReadersCornerPage: React.FC<ReadersCornerPageProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {stories.map((story) => (
-            <article
-              key={story.id}
-              className="bg-[#FAF5EC] border border-[#542536]/15 p-6 flex flex-col justify-between space-y-4"
-            >
-              <div className="space-y-3">
-                <p className="text-xs text-[#7A582C]">
-                  {story.readerName} <span aria-hidden="true">·</span> {story.city}
+        {stories.length === 0 ? (
+          <div className="bg-[#FAF5EC] border border-[#542536]/15 p-8 text-center max-w-xl">
+            <p className="text-sm text-[#644E54] leading-relaxed">
+              Community reading stories are loading. Check back in a moment or share your own
+              reading memory below.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {stories.map((story) => (
+              <article
+                key={story.id}
+                className="bg-[#FAF5EC] border border-[#542536]/15 p-6 flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-3">
+                  <p className="text-xs text-[#7A582C]">
+                    {story.readerName} <span aria-hidden="true">·</span> {story.city}
+                  </p>
+                  <h3 className="font-serif text-xl font-semibold text-[#542536] leading-snug">
+                    {story.title}
+                  </h3>
+                  <p className="text-sm text-[#2C1D22] leading-relaxed">{story.story}</p>
+                </div>
+                <p className="pt-3 border-t border-[#542536]/12 text-xs text-[#644E54]">
+                  Book remembered: <span className="italic">{story.favoriteBook}</span>
                 </p>
-                <h3 className="font-serif text-xl font-semibold text-[#542536] leading-snug">
-                  {story.title}
-                </h3>
-                <p className="text-sm text-[#2C1D22] leading-relaxed">{story.story}</p>
-              </div>
-              <p className="pt-3 border-t border-[#542536]/12 text-xs text-[#644E54]">
-                Book remembered: <span className="italic">{story.favoriteBook}</span>
-              </p>
-            </article>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
+        )}
 
         {/* Pending submission preview if the visitor just submitted */}
         {pendingSubmission && (
