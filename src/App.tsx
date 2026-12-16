@@ -8,6 +8,9 @@ import { JournalPage } from './pages/JournalPage';
 import { ReadersCornerPage } from './pages/ReadersCornerPage';
 import { OurStoryPage } from './pages/OurStoryPage';
 import { ContactPage } from './pages/ContactPage';
+import { BlogListPage } from './pages/BlogListPage';
+import { BlogArticlePage } from './pages/BlogArticlePage';
+import { getBlogPostBySlug } from './data/blogPosts';
 
 const PAGE_META: Record<PageRoute, { title: string; description: string }> = {
   home: {
@@ -24,6 +27,16 @@ const PAGE_META: Record<PageRoute, { title: string; description: string }> = {
     title: 'Between the Lines – The Reading Journal | Between Pages',
     description:
       'Stories, thoughts and everything in between. Essays, reading lists, author stories, and book notes from Between Pages.',
+  },
+  blog: {
+    title: 'Blog – Long-Form Essays on Books & Reading Life | Between Pages',
+    description:
+      'Read thoughtful, long-form articles on slow reading rituals, vintage bookstores, classic literature, and building meaningful reading circles.',
+  },
+  'blog-post': {
+    title: 'Blog Article – Between Pages',
+    description:
+      'Long-form essays on books, literature, and the reading community from Between Pages.',
   },
   'readers-corner': {
     title: "Reader's Corner – Between Pages",
@@ -51,6 +64,11 @@ const VALID_PAGES: ReadonlySet<string> = new Set<PageRoute>([
   'contact',
 ]);
 
+interface ParsedRoute {
+  page: PageRoute;
+  blogSlug: string | null;
+}
+
 function parseHashPage(): PageRoute | null {
   const hash = window.location.hash.replace('#', '').trim();
   if (hash === '') return 'home';
@@ -58,8 +76,39 @@ function parseHashPage(): PageRoute | null {
   return null;
 }
 
+function parseRouteFromLocation(): ParsedRoute | null {
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (pathname === '/blog') {
+    return { page: 'blog', blogSlug: null };
+  }
+  if (pathname.startsWith('/blog/')) {
+    const rawSlug = pathname.slice('/blog/'.length);
+    try {
+      const slug = decodeURIComponent(rawSlug).trim();
+      if (slug && !slug.includes('/')) {
+        return { page: 'blog-post', blogSlug: slug };
+      }
+    } catch {
+      return { page: 'blog', blogSlug: null };
+    }
+    return { page: 'blog', blogSlug: null };
+  }
+  const hashPage = parseHashPage();
+  if (hashPage) return { page: hashPage, blogSlug: null };
+  return null;
+}
+
+function setMetaContent(selector: string, attribute: 'content' | 'href', value: string) {
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute(attribute, value);
+}
+
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageRoute>(() => parseHashPage() ?? 'home');
+  const [initialRoute] = useState<ParsedRoute>(
+    () => parseRouteFromLocation() ?? { page: 'home', blogSlug: null }
+  );
+  const [currentPage, setCurrentPage] = useState<PageRoute>(initialRoute.page);
+  const [activeBlogSlug, setActiveBlogSlug] = useState<string | null>(initialRoute.blogSlug);
   const [selectedGenre, setSelectedGenre] = useState<Genre | 'All'>('All');
   const [selectedMood, setSelectedMood] = useState<Mood | 'All'>('All');
   const [activeArticleId, setActiveArticleId] = useState<string | null>(null);
@@ -78,32 +127,72 @@ export default function App() {
     }
   });
 
-  // Sync dynamic page title and meta description for SEO
+  const activeBlogPost =
+    currentPage === 'blog-post' && activeBlogSlug ? getBlogPostBySlug(activeBlogSlug) : undefined;
+
+  // Sync dynamic page title, meta description, OpenGraph, Twitter tags, and BlogPosting JSON-LD for SEO
   useEffect(() => {
-    const meta = PAGE_META[currentPage];
+    const meta = activeBlogPost
+      ? { title: activeBlogPost.metaTitle, description: activeBlogPost.metaDescription }
+      : PAGE_META[currentPage];
+
     document.title = meta.title;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) {
-      descEl.setAttribute('content', meta.description);
+    setMetaContent('meta[name="description"]', 'content', meta.description);
+    setMetaContent('meta[property="og:title"]', 'content', meta.title);
+    setMetaContent('meta[property="og:description"]', 'content', meta.description);
+    setMetaContent('meta[property="og:type"]', 'content', activeBlogPost ? 'article' : 'website');
+    setMetaContent('meta[name="twitter:title"]', 'content', meta.title);
+    setMetaContent('meta[name="twitter:description"]', 'content', meta.description);
+
+    const jsonLdId = 'blog-jsonld';
+    const existingJsonLd = document.getElementById(jsonLdId);
+    if (activeBlogPost) {
+      const script = existingJsonLd ?? document.createElement('script');
+      script.id = jsonLdId;
+      script.setAttribute('type', 'application/ld+json');
+      script.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: activeBlogPost.title,
+        description: activeBlogPost.metaDescription,
+        datePublished: activeBlogPost.publishedIso,
+        author: {
+          '@type': 'Person',
+          name: activeBlogPost.author,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Between Pages',
+        },
+        keywords: activeBlogPost.keywords.join(', '),
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `${window.location.origin}/blog/${activeBlogPost.slug}`,
+        },
+      });
+      if (!existingJsonLd) document.head.appendChild(script);
+    } else if (existingJsonLd) {
+      existingJsonLd.remove();
     }
-  }, [currentPage]);
+  }, [currentPage, activeBlogPost]);
 
   // Listen to browser hash and history navigation (ignore non-page anchors like #sunday-shelf)
   useEffect(() => {
-    const syncPageFromHash = () => {
-      const next = parseHashPage();
+    const syncRoute = () => {
+      const next = parseRouteFromLocation();
       if (next) {
-        setCurrentPage(next);
-        if (next !== 'journal') {
+        setCurrentPage(next.page);
+        setActiveBlogSlug(next.blogSlug);
+        if (next.page !== 'journal') {
           setActiveArticleId(null);
         }
       }
     };
-    window.addEventListener('hashchange', syncPageFromHash);
-    window.addEventListener('popstate', syncPageFromHash);
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
     return () => {
-      window.removeEventListener('hashchange', syncPageFromHash);
-      window.removeEventListener('popstate', syncPageFromHash);
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
     };
   }, []);
 
@@ -125,12 +214,36 @@ export default function App() {
   }, []);
 
   const navigate = useCallback((page: PageRoute, preserveArticle = false) => {
+    if (page === 'blog') {
+      setCurrentPage('blog');
+      setActiveBlogSlug(null);
+      setActiveArticleId(null);
+      if (window.location.pathname !== '/blog' || window.location.hash !== '') {
+        window.history.pushState(null, '', '/blog');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     setCurrentPage(page);
-    if (window.location.hash !== `#${page}`) {
-      window.history.pushState(null, '', `#${page}`);
+    setActiveBlogSlug(null);
+    const targetUrl = `/#${page}`;
+    if (window.location.pathname !== '/' || window.location.hash !== `#${page}`) {
+      window.history.pushState(null, '', targetUrl);
     }
     if (!preserveArticle) {
       setActiveArticleId(null);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleOpenBlogPost = useCallback((slug: string) => {
+    setCurrentPage('blog-post');
+    setActiveBlogSlug(slug);
+    setActiveArticleId(null);
+    const targetPath = `/blog/${slug}`;
+    if (window.location.pathname !== targetPath || window.location.hash !== '') {
+      window.history.pushState(null, '', targetPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -236,8 +349,48 @@ export default function App() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             onOpenBook={setActiveBook}
+            onOpenBlog={() => navigate('blog')}
           />
         )}
+
+        {currentPage === 'blog' && <BlogListPage onOpenPost={handleOpenBlogPost} />}
+
+        {currentPage === 'blog-post' &&
+          (activeBlogPost ? (
+            <BlogArticlePage
+              key={activeBlogPost.slug}
+              post={activeBlogPost}
+              onBackToBlog={() => navigate('blog')}
+              onOpenPost={handleOpenBlogPost}
+              onOpenBook={setActiveBook}
+            />
+          ) : (
+            <section className="bg-[#FAF5EC] min-h-[60vh] flex items-center justify-center px-4 sm:px-8 py-20">
+              <div className="max-w-md text-center space-y-5">
+                <p className="text-xs tracking-[0.18em] uppercase text-[#7A582C]">
+                  Between Pages Blog
+                </p>
+                <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#542536]">
+                  Article not found
+                </h1>
+                <p className="text-sm sm:text-base text-[#644E54] leading-relaxed">
+                  We could not find the essay at this address. Browse all published articles in our
+                  reading blog.
+                </p>
+                <a
+                  href="/blog"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    navigate('blog');
+                  }}
+                  className="inline-flex items-center justify-center px-5 py-2.5 rounded bg-[#542536] text-[#F2E8D8] text-sm font-medium hover:bg-[#3D1926] transition-colors min-h-[44px]"
+                >
+                  Back to All Blog Articles
+                </a>
+              </div>
+            </section>
+          ))}
 
         {currentPage === 'readers-corner' && (
           <ReadersCornerPage

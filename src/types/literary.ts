@@ -2,6 +2,8 @@ export type PageRoute =
   | 'home'
   | 'discover'
   | 'journal'
+  | 'blog'
+  | 'blog-post'
   | 'readers-corner'
   | 'our-story'
   | 'contact';

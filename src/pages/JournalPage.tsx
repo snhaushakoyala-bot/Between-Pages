@@ -8,12 +8,14 @@ interface JournalPageProps {
   activeArticleId: string | null;
   onSelectArticle: (articleId: string | null) => void;
   onOpenBook: (book: Book) => void;
+  onOpenBlog?: () => void;
 }
 
 export const JournalPage: React.FC<JournalPageProps> = ({
   activeArticleId,
   onSelectArticle,
   onOpenBook,
+  onOpenBlog,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<JournalCategory | 'All'>('All');
 
@@ -144,6 +146,22 @@ export const JournalPage: React.FC<JournalPageProps> = ({
             </h1>
             <p className="font-serif italic text-lg sm:text-xl text-[#644E54]">
               Stories, thoughts and everything in between.
+            </p>
+            <p className="pt-1 text-sm text-[#644E54]">
+              Looking for longer reads?{' '}
+              <a
+                href="/blog"
+                onClick={(e) => {
+                  if (!onOpenBlog) return;
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onOpenBlog();
+                }}
+                className="font-medium text-[#542536] underline decoration-[#B28A55] underline-offset-4 hover:text-[#3D1926]"
+              >
+                Visit the Blog
+              </a>{' '}
+              for full-length essays on reading life.
             </p>
           </div>
 
