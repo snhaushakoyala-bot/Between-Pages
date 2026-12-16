@@ -9,9 +9,26 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 
+const LEGACY_REDIRECTS: Record<string, string> = {
+  '/home': '/',
+  '/blog/art-of-slow-reading-building-a-cosy-ritual': '/blog/how-to-develop-a-reading-habit',
+  '/blog/why-vintage-bookstores-and-classic-literature-endure': '/blog/benefits-of-reading-books',
+  '/blog/how-to-start-a-thoughtful-reading-circle': '/blog/start-a-reading-community',
+};
+
 async function startServer() {
   const app = express();
   mountApiRoutes(app);
+
+  app.use((req: Request, res: Response, next) => {
+    const cleanPath = req.path.replace(/\/+$/, '') || '/';
+    const target = LEGACY_REDIRECTS[cleanPath];
+    if (target) {
+      res.redirect(301, target);
+      return;
+    }
+    next();
+  });
 
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {

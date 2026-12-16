@@ -5,11 +5,11 @@ import type { BlogPost } from '../types/blog';
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    slug: 'art-of-slow-reading-building-a-cosy-ritual',
+    slug: 'how-to-develop-a-reading-habit',
     title: 'How to Develop a Reading Habit: The Art of Slow, Cosy Reading',
     metaTitle: 'How to Develop a Reading Habit with Slow Reading | Between Pages',
     metaDescription:
-      'Learn how to develop a reading habit through slow, cosy daily rituals. Discover the benefits of reading books at an unhurried pace with practical tips for book lovers.',
+      'Learn how to develop a reading habit with slow, cosy daily rituals. Discover practical tips, nook ideas, and the calming benefits of reading books every night.',
     category: 'Reading Rituals',
     author: 'Eleanor Vance',
     publishedDate: 'December 10, 2026',
@@ -123,11 +123,11 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedBookIds: ['book-piranesi', 'book-wintering', 'book-devotions'],
   },
   {
-    slug: 'why-vintage-bookstores-and-classic-literature-endure',
+    slug: 'benefits-of-reading-books',
     title: 'The Benefits of Reading Books & Why Classic Fiction Still Endures',
     metaTitle: 'Benefits of Reading Books & Classic Fiction | Between Pages',
     metaDescription:
-      'Explore the lasting benefits of reading books and why vintage bookstores and the best fiction books to read continue to inspire modern book lovers everywhere.',
+      'Explore the lasting benefits of reading books and why vintage bookstores and the best fiction books to read still captivate modern book lovers in a digital age.',
     category: 'Literary Heritage',
     author: 'Soren Lindqvist',
     publishedDate: 'November 28, 2026',
@@ -220,11 +220,11 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedBookIds: ['book-persuasion', 'book-shadow-of-the-wind', 'book-jane-eyre'],
   },
   {
-    slug: 'how-to-start-a-thoughtful-reading-circle',
+    slug: 'start-a-reading-community',
     title: 'How to Start a Reading Community & Book Circle That Lasts',
     metaTitle: 'How to Build a Reading Community & Book Circle | Between Pages',
     metaDescription:
-      'Learn how to build a warm reading community for book lovers, choose the best fiction books to read together, and spark lively book recommendations every month.',
+      'Learn how to start a warm reading community and book circle for book lovers, pick the best fiction books to read together, and spark lasting book conversations.',
     category: 'Reading Community',
     author: 'Nadia Patel',
     publishedDate: 'November 14, 2026',

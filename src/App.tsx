@@ -16,49 +16,76 @@ const PAGE_META: Record<PageRoute, { title: string; description: string }> = {
   home: {
     title: 'Between Pages – Vintage-Inspired Online Bookstore',
     description:
-      'Explore Between Pages, a vintage-inspired online bookstore for curated book recommendations, fiction books, literary essays, and a warm reading community.',
+      'Explore Between Pages, a vintage-inspired online bookstore for curated book recommendations, fiction books, essays, and a warm reading community of book lovers.',
   },
   discover: {
     title: 'Best Books to Read & Fiction Books | Between Pages',
     description:
-      'Discover the best books to read across fiction books, classics, romance, mystery, fantasy, and poetry with curated book recommendations by mood.',
+      'Discover the best books to read across fiction books, classics, romance, mystery, fantasy, and poetry, with curated book recommendations tailored to every mood.',
   },
   journal: {
     title: 'Reading Journal & Book Notes | Between Pages',
     description:
-      'Read Between the Lines for thoughtful book recommendations, literary essays, author notes, and curated books for readers seeking quiet inspiration.',
+      'Read Between the Lines, our literary journal with thoughtful book recommendations, author reflections, and curated books for readers seeking quiet discovery.',
   },
   blog: {
     title: 'Between Pages Literary Blog – Essays & Reading Life',
     description:
-      'Explore our literary blog for book lovers with long-form essays on developing a reading habit, the benefits of reading books, and classic fiction.',
+      'Browse the Between Pages literary blog for book lovers, with long-form essays on developing a reading habit, the benefits of reading books, and classic fiction.',
   },
   'blog-post': {
     title: 'Literary Blog Article | Between Pages',
     description:
-      'Read long-form essays on books, reading habits, classic literature, and building a lasting reading community at Between Pages.',
+      'Read thoughtful long-form essays from Between Pages on developing a reading habit, the benefits of reading books, classic fiction, and building reading circles.',
   },
   'readers-corner': {
     title: 'Reading Community & Book Lovers | Between Pages',
     description:
-      'Join our reading community for book lovers. Browse Book of the Month, Reading Circle discussions, and shared reading stories at Between Pages.',
+      'Join our welcoming reading community for book lovers. Explore Book of the Month, Reading Circle discussions, curated picks, and inspiring stories from readers.',
   },
   'our-story': {
     title: 'Our Story – Between Pages Online Bookstore',
     description:
-      'Meet the vision behind the Between Pages online bookstore—a welcoming sanctuary crafted for book lovers, curated discovery, and shared stories.',
+      'Discover the story behind Between Pages, a vintage-inspired online bookstore built for book lovers seeking meaningful discovery, curated shelves, and community.',
   },
   contact: {
     title: 'Contact Between Pages – Online Bookstore Desk',
     description:
-      'Write to the Between Pages online bookstore and reading community desk with book recommendations, Reading Circle questions, or collaborations.',
+      'Contact the Between Pages online bookstore desk with book recommendations, Reading Circle questions, reader notes, or literary collaboration ideas for our team.',
   },
 };
 
-const VALID_PAGES: ReadonlySet<string> = new Set<PageRoute>([
+const PAGE_PATHS: Record<Exclude<PageRoute, 'blog-post'>, string> = {
+  home: '/',
+  discover: '/discover',
+  journal: '/journal',
+  blog: '/blog',
+  'readers-corner': '/readers-corner',
+  'our-story': '/our-story',
+  contact: '/contact',
+};
+
+const PATH_TO_PAGE: Record<string, PageRoute> = {
+  '/': 'home',
+  '/discover': 'discover',
+  '/journal': 'journal',
+  '/blog': 'blog',
+  '/readers-corner': 'readers-corner',
+  '/our-story': 'our-story',
+  '/contact': 'contact',
+};
+
+const LEGACY_SLUG_REDIRECTS: Record<string, string> = {
+  'art-of-slow-reading-building-a-cosy-ritual': 'how-to-develop-a-reading-habit',
+  'why-vintage-bookstores-and-classic-literature-endure': 'benefits-of-reading-books',
+  'how-to-start-a-thoughtful-reading-circle': 'start-a-reading-community',
+};
+
+const VALID_HASH_PAGES: ReadonlySet<string> = new Set<PageRoute>([
   'home',
   'discover',
   'journal',
+  'blog',
   'readers-corner',
   'our-story',
   'contact',
@@ -67,35 +94,61 @@ const VALID_PAGES: ReadonlySet<string> = new Set<PageRoute>([
 interface ParsedRoute {
   page: PageRoute;
   blogSlug: string | null;
-}
-
-function parseHashPage(): PageRoute | null {
-  const hash = window.location.hash.replace('#', '').trim();
-  if (hash === '') return 'home';
-  if (VALID_PAGES.has(hash)) return hash as PageRoute;
-  return null;
+  redirectTo?: string;
 }
 
 function parseRouteFromLocation(): ParsedRoute | null {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
-  if (pathname === '/blog') {
-    return { page: 'blog', blogSlug: null };
+
+  // Legacy /home redirect to /
+  if (pathname === '/home') {
+    return { page: 'home', blogSlug: null, redirectTo: '/' };
   }
+
+  // Blog article route with legacy slug redirects
   if (pathname.startsWith('/blog/')) {
     const rawSlug = pathname.slice('/blog/'.length);
     try {
-      const slug = decodeURIComponent(rawSlug).trim();
+      const slug = decodeURIComponent(rawSlug).trim().toLowerCase();
       if (slug && !slug.includes('/')) {
+        const redirectedSlug = LEGACY_SLUG_REDIRECTS[slug];
+        if (redirectedSlug) {
+          return {
+            page: 'blog-post',
+            blogSlug: redirectedSlug,
+            redirectTo: `/blog/${redirectedSlug}`,
+          };
+        }
         return { page: 'blog-post', blogSlug: slug };
       }
     } catch {
-      return { page: 'blog', blogSlug: null };
+      return { page: 'blog', blogSlug: null, redirectTo: '/blog' };
     }
-    return { page: 'blog', blogSlug: null };
+    return { page: 'blog', blogSlug: null, redirectTo: '/blog' };
   }
-  const hashPage = parseHashPage();
-  if (hashPage) return { page: hashPage, blogSlug: null };
-  return null;
+
+  // Clean path match for all main pages
+  const matchedPage = PATH_TO_PAGE[pathname];
+  if (matchedPage && pathname !== '/') {
+    return { page: matchedPage, blogSlug: null };
+  }
+
+  // Legacy hash URL migration (e.g. /#discover -> /discover)
+  const hash = window.location.hash.replace('#', '').trim().toLowerCase();
+  if (pathname === '/' && hash) {
+    if (VALID_HASH_PAGES.has(hash)) {
+      const page = hash as Exclude<PageRoute, 'blog-post'>;
+      return { page, blogSlug: null, redirectTo: PAGE_PATHS[page] };
+    }
+    // Preserve in-page anchors like #sunday-shelf or #main-content
+    return null;
+  }
+
+  if (pathname === '/') {
+    return { page: 'home', blogSlug: null };
+  }
+
+  return { page: 'home', blogSlug: null, redirectTo: '/' };
 }
 
 function setMetaContent(selector: string, attribute: 'content' | 'href', value: string) {
@@ -144,7 +197,12 @@ export default function App() {
     setMetaContent('meta[name="twitter:title"]', 'content', meta.title);
     setMetaContent('meta[name="twitter:description"]', 'content', meta.description);
 
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    const canonicalPath = activeBlogPost
+      ? `/blog/${activeBlogPost.slug}`
+      : currentPage === 'blog-post'
+        ? '/blog'
+        : PAGE_PATHS[currentPage];
+    const canonicalUrl = `${window.location.origin}${canonicalPath}`;
     let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalLink) {
       canonicalLink = document.createElement('link');
@@ -193,11 +251,21 @@ export default function App() {
     }
   }, [currentPage, activeBlogPost]);
 
-  // Listen to browser hash and history navigation (ignore non-page anchors like #sunday-shelf)
+  // Apply client-side redirect on initial load for legacy hash URLs or old blog slugs
+  useEffect(() => {
+    if (initialRoute.redirectTo) {
+      window.history.replaceState(null, '', initialRoute.redirectTo);
+    }
+  }, [initialRoute]);
+
+  // Listen to browser history navigation and legacy hash changes
   useEffect(() => {
     const syncRoute = () => {
       const next = parseRouteFromLocation();
       if (next) {
+        if (next.redirectTo) {
+          window.history.replaceState(null, '', next.redirectTo);
+        }
         setCurrentPage(next.page);
         setActiveBlogSlug(next.blogSlug);
         if (next.page !== 'journal') {
@@ -231,22 +299,13 @@ export default function App() {
   }, []);
 
   const navigate = useCallback((page: PageRoute, preserveArticle = false) => {
-    if (page === 'blog') {
-      setCurrentPage('blog');
-      setActiveBlogSlug(null);
-      setActiveArticleId(null);
-      if (window.location.pathname !== '/blog' || window.location.hash !== '') {
-        window.history.pushState(null, '', '/blog');
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
+    if (page === 'blog-post') return;
 
+    const targetPath = PAGE_PATHS[page];
     setCurrentPage(page);
     setActiveBlogSlug(null);
-    const targetUrl = `/#${page}`;
-    if (window.location.pathname !== '/' || window.location.hash !== `#${page}`) {
-      window.history.pushState(null, '', targetUrl);
+    if (window.location.pathname !== targetPath || window.location.hash !== '') {
+      window.history.pushState(null, '', targetPath);
     }
     if (!preserveArticle) {
       setActiveArticleId(null);

@@ -4,7 +4,33 @@
   "installCommand": "npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/art-of-slow-reading-building-a-cosy-ritual",
+      "destination": "/blog/how-to-develop-a-reading-habit",
+      "permanent": true
+    },
+    {
+      "source": "/blog/why-vintage-bookstores-and-classic-literature-endure",
+      "destination": "/blog/benefits-of-reading-books",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-start-a-thoughtful-reading-circle",
+      "destination": "/blog/start-a-reading-community",
+      "permanent": true
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/index"
+    },
     {
       "source": "/api/(.*)",
       "destination": "/api/index"

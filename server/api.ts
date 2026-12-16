@@ -362,6 +362,53 @@ export function mountApiRoutes(app: express.Express): void {
         'Your note has reached our editorial desk. We respond to every message within two reading days.',
     });
   });
+
+  app.get('/sitemap.xml', (req: Request, res: Response) => {
+    const rawHost = (req.get('x-forwarded-host') || req.get('host') || 'localhost:3000').split(',')[0].trim();
+    const safeHost = rawHost.replace(/[^a-zA-Z0-9.-:]/g, '');
+    const protoHeader = (req.get('x-forwarded-proto') || req.protocol || 'https').split(',')[0].trim();
+    const protocol = protoHeader === 'http' ? 'http' : 'https';
+    const configured = process.env.APP_URL?.trim().replace(/\/+$/, '');
+    const origin =
+      configured && /^https?:\/\//i.test(configured) ? configured : `${protocol}://${safeHost}`;
+
+    const urls = [
+      { loc: '/', priority: '1.0', changefreq: 'weekly' },
+      { loc: '/discover', priority: '0.9', changefreq: 'weekly' },
+      { loc: '/journal', priority: '0.8', changefreq: 'weekly' },
+      { loc: '/blog', priority: '0.9', changefreq: 'weekly' },
+      { loc: '/blog/how-to-develop-a-reading-habit', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-10' },
+      { loc: '/blog/benefits-of-reading-books', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-28' },
+      { loc: '/blog/start-a-reading-community', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-14' },
+      { loc: '/readers-corner', priority: '0.8', changefreq: 'weekly' },
+      { loc: '/our-story', priority: '0.7', changefreq: 'monthly' },
+      { loc: '/contact', priority: '0.6', changefreq: 'monthly' },
+    ];
+
+    const escapeXml = (str: string) =>
+      str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+
+    const body = urls
+      .map(
+        (u) =>
+          `  <url>\n    <loc>${escapeXml(origin + u.loc)}</loc>\n${
+            u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : ''
+          }    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+      )
+      .join('\n');
+
+    res
+      .status(200)
+      .type('application/xml; charset=utf-8')
+      .send(
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`
+      );
+  });
 }
 
 export function createApiApp(): express.Express {

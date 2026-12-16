@@ -7,13 +7,13 @@ interface HeaderProps {
   onNavigate: (page: PageRoute) => void;
 }
 
-const NAV_ITEMS: { page: PageRoute; label: string; href?: string }[] = [
-  { page: 'home', label: 'Home' },
-  { page: 'discover', label: 'Discover' },
-  { page: 'journal', label: 'The Reading Journal' },
+const NAV_ITEMS: { page: PageRoute; label: string; href: string }[] = [
+  { page: 'home', label: 'Home', href: '/' },
+  { page: 'discover', label: 'Discover', href: '/discover' },
+  { page: 'journal', label: 'The Reading Journal', href: '/journal' },
   { page: 'blog', label: 'Blog', href: '/blog' },
-  { page: 'readers-corner', label: "Reader's Corner" },
-  { page: 'our-story', label: 'Our Story' },
+  { page: 'readers-corner', label: "Reader's Corner", href: '/readers-corner' },
+  { page: 'our-story', label: 'Our Story', href: '/our-story' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
@@ -38,8 +38,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
       <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4 xl:gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
-          href="#home"
+          href="/"
           onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
             e.preventDefault();
             handleNav('home');
           }}
@@ -57,7 +58,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
             const active =
               currentPage === item.page ||
               (item.page === 'blog' && currentPage === 'blog-post');
-            const href = item.href ?? `/#${item.page}`;
+            const href = item.href;
             return (
               <a
                 key={item.page}
@@ -83,8 +84,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
         {/* Zone 3: Single Primary Action + Mobile Menu Toggle */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#contact"
+            href="/contact"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               handleNav('contact');
             }}
@@ -120,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
             const active =
               currentPage === item.page ||
               (item.page === 'blog' && currentPage === 'blog-post');
-            const href = item.href ?? `/#${item.page}`;
+            const href = item.href;
             return (
               <a
                 key={item.page}
@@ -142,8 +144,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
             );
           })}
           <a
-            href="#contact"
+            href="/contact"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               handleNav('contact');
             }}
@@ -224,8 +227,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Brand Logo & Tagline */}
           <div className="sm:col-span-2 lg:col-span-4 space-y-3">
             <a
-              href="#home"
+              href="/"
               onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                 e.preventDefault();
                 onNavigate('home');
               }}
@@ -249,17 +253,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h3>
             <ul className="space-y-2 text-sm">
               {[
-                { page: 'home' as PageRoute, label: 'Home' },
-                { page: 'discover' as PageRoute, label: 'Discover' },
-                { page: 'journal' as PageRoute, label: 'The Reading Journal' },
+                { page: 'home' as PageRoute, label: 'Home', href: '/' },
+                { page: 'discover' as PageRoute, label: 'Discover', href: '/discover' },
+                { page: 'journal' as PageRoute, label: 'The Reading Journal', href: '/journal' },
                 { page: 'blog' as PageRoute, label: 'Blog', href: '/blog' },
-                { page: 'readers-corner' as PageRoute, label: "Reader's Corner" },
-                { page: 'our-story' as PageRoute, label: 'Our Story' },
-                { page: 'contact' as PageRoute, label: 'Contact' },
+                { page: 'readers-corner' as PageRoute, label: "Reader's Corner", href: '/readers-corner' },
+                { page: 'our-story' as PageRoute, label: 'Our Story', href: '/our-story' },
+                { page: 'contact' as PageRoute, label: 'Contact', href: '/contact' },
               ].map((link) => (
                 <li key={link.page}>
                   <a
-                    href={link.href ?? `/#${link.page}`}
+                    href={link.href}
                     onClick={(e) => {
                       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                       e.preventDefault();
@@ -290,8 +294,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
-                  href="#contact"
+                  href="/contact"
                   onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                     e.preventDefault();
                     onNavigate('contact');
                   }}
