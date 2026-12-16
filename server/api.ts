@@ -392,42 +392,135 @@ export function mountApiRoutes(app: express.Express): void {
 
   app.get('/robots.txt', (req: Request, res: Response) => {
     const origin = resolveOrigin(req);
+    const rules = [
+      'User-agent: *',
+      'Allow: /',
+      'Allow: /assets/',
+      'Allow: /src/assets/',
+      'Disallow: /api/',
+      '',
+      '# Search engine and AI-powered search crawlers',
+      'User-agent: Googlebot',
+      'Allow: /',
+      'Allow: /assets/',
+      'Allow: /src/assets/',
+      'Disallow: /api/',
+      '',
+      'User-agent: Bingbot',
+      'Allow: /',
+      'Allow: /assets/',
+      'Allow: /src/assets/',
+      'Disallow: /api/',
+      '',
+      'User-agent: OAI-SearchBot',
+      'Allow: /',
+      'Allow: /assets/',
+      'Allow: /src/assets/',
+      'Disallow: /api/',
+      '',
+      'User-agent: GPTBot',
+      'Allow: /',
+      'Allow: /assets/',
+      'Allow: /src/assets/',
+      'Disallow: /api/',
+      '',
+      'User-agent: PerplexityBot',
+      'Allow: /',
+      'Allow: /assets/',
+      'Allow: /src/assets/',
+      'Disallow: /api/',
+      '',
+      'User-agent: ClaudeBot',
+      'Allow: /',
+      'Allow: /assets/',
+      'Allow: /src/assets/',
+      'Disallow: /api/',
+      '',
+      'User-agent: Applebot-Extended',
+      'Allow: /',
+      'Allow: /assets/',
+      'Allow: /src/assets/',
+      'Disallow: /api/',
+      '',
+      `Sitemap: ${origin}/sitemap.xml`,
+      '',
+    ].join('\n');
+
     res
       .status(200)
+      .set('Cache-Control', 'public, max-age=3600, s-maxage=86400')
       .type('text/plain; charset=utf-8')
-      .send(`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+      .send(rules);
   });
 
   app.get('/sitemap.xml', (req: Request, res: Response) => {
     const origin = resolveOrigin(req);
 
-    const urls = [
-      { loc: '/', priority: '1.0', changefreq: 'weekly' },
-      { loc: '/discover', priority: '0.9', changefreq: 'weekly' },
-      { loc: '/journal', priority: '0.8', changefreq: 'weekly' },
-      { loc: '/blog', priority: '0.9', changefreq: 'weekly' },
+    type SitemapEntry = {
+      loc: string;
+      lastmod: string;
+      changefreq: 'daily' | 'weekly' | 'monthly' | 'yearly';
+      priority: string;
+    };
+
+    const candidateUrls: SitemapEntry[] = [
+      { loc: '/', lastmod: '2026-12-15', priority: '1.0', changefreq: 'weekly' },
+      { loc: '/discover', lastmod: '2026-12-15', priority: '0.9', changefreq: 'weekly' },
+      { loc: '/journal', lastmod: '2026-12-15', priority: '0.8', changefreq: 'weekly' },
+      { loc: '/blog', lastmod: '2026-12-10', priority: '0.9', changefreq: 'weekly' },
       {
         loc: '/blog/how-to-develop-a-reading-habit',
+        lastmod: '2026-12-10',
         priority: '0.8',
         changefreq: 'monthly',
-        lastmod: '2026-12-10',
       },
       {
         loc: '/blog/benefits-of-reading-books',
+        lastmod: '2026-11-28',
         priority: '0.8',
         changefreq: 'monthly',
-        lastmod: '2026-11-28',
       },
       {
         loc: '/blog/start-a-reading-community',
+        lastmod: '2026-11-14',
         priority: '0.8',
         changefreq: 'monthly',
-        lastmod: '2026-11-14',
       },
-      { loc: '/readers-corner', priority: '0.8', changefreq: 'weekly' },
-      { loc: '/our-story', priority: '0.7', changefreq: 'monthly' },
-      { loc: '/contact', priority: '0.6', changefreq: 'monthly' },
+      { loc: '/readers-corner', lastmod: '2026-12-15', priority: '0.8', changefreq: 'weekly' },
+      { loc: '/our-story', lastmod: '2026-12-15', priority: '0.7', changefreq: 'monthly' },
+      { loc: '/contact', lastmod: '2026-12-15', priority: '0.6', changefreq: 'monthly' },
     ];
+
+    // Cross-check seoMeta.json to exclude any noindex, redirected, or gone paths
+    const excludedPaths = new Set<string>();
+    try {
+      const metaPath = path.resolve(process.cwd(), 'src/data/seoMeta.json');
+      if (fs.existsSync(metaPath)) {
+        const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8')) as {
+          pages?: Record<string, { robots?: string }>;
+          legacyRedirects?: Record<string, string>;
+          temporaryRedirects?: Record<string, string>;
+          gonePaths?: string[];
+        };
+        for (const [p, cfg] of Object.entries(meta.pages || {})) {
+          if (typeof cfg.robots === 'string' && /noindex/i.test(cfg.robots)) {
+            excludedPaths.add(p);
+          }
+        }
+        for (const p of Object.keys(meta.legacyRedirects || {})) excludedPaths.add(p);
+        for (const p of Object.keys(meta.temporaryRedirects || {})) excludedPaths.add(p);
+        for (const p of meta.gonePaths || []) excludedPaths.add(p);
+      }
+    } catch {
+      // Proceed with curated canonical list if seoMeta.json is unavailable in runtime bundle
+    }
+
+    const seen = new Set<string>();
+    const urls = candidateUrls.filter((entry) => {
+      if (excludedPaths.has(entry.loc) || seen.has(entry.loc)) return false;
+      seen.add(entry.loc);
+      return true;
+    });
 
     const escapeXml = (str: string) =>
       str
@@ -440,14 +533,13 @@ export function mountApiRoutes(app: express.Express): void {
     const body = urls
       .map(
         (u) =>
-          `  <url>\n    <loc>${escapeXml(origin + u.loc)}</loc>\n${
-            u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : ''
-          }    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+          `  <url>\n    <loc>${escapeXml(origin + u.loc)}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
       )
       .join('\n');
 
     res
       .status(200)
+      .set('Cache-Control', 'public, max-age=3600, s-maxage=86400')
       .type('application/xml; charset=utf-8')
       .send(
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`
