@@ -27,7 +27,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     coverImage: cozyReadingNookImg,
     coverAlt:
-      'A cream armchair draped with a deep burgundy wool throw beside a leaded arched window overlooking a misty garden, with a brass lamp, open book, pencil, and steaming cup of tea on a small wooden table.',
+      'Cream armchair with a deep burgundy wool throw beside a leaded arched window, brass reading lamp, open book, pencil, and steaming teacup for a cosy daily reading ritual.',
     coverCaption:
       'A quiet corner shaped for slow reading: soft afternoon light, warm brass illumination, wool, tea, and an unhurried chapter.',
     introduction: [
@@ -145,7 +145,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     coverImage: vintageBookshelfImg,
     coverAlt:
-      'Floor-to-ceiling wooden bookshelves filled with clothbound vintage books in burgundy, forest green, navy, and ochre beside a paned window and a dark wooden desk holding open books, round spectacles, a fountain pen, and a teacup.',
+      'Floor-to-ceiling wooden shelves inside a vintage bookstore lined with clothbound classic fiction books in burgundy, forest green, navy, and ochre beside a paned window and desk holding open books, spectacles, fountain pen, and teacup.',
     coverCaption:
       'Weathered clothbound spines arranged beside natural window light—where centuries of voices wait side by side.',
     introduction: [
@@ -242,7 +242,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     coverImage: readingCircleTableImg,
     coverAlt:
-      'A sunlit wooden reading table draped with natural linen, displaying three open annotated books, steaming burgundy and stoneware mugs, a green clothbound notebook, and a brass fountain pen beside a wooden bookshelf.',
+      'Sunlit wooden reading community table draped with natural linen, showing three open annotated fiction books, steaming burgundy and stoneware mugs, a green clothbound notebook, and a brass fountain pen beside wooden shelves.',
     coverCaption:
       'Shared reading at its simplest: open books marked in pencil, warm stoneware mugs, and room for every voice at the table.',
     introduction: [

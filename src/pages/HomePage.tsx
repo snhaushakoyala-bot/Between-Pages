@@ -419,14 +419,27 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Stories, thoughts and everything in between.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('journal')}
-              className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded border border-[#542536]/25 text-sm font-medium text-[#542536] hover:bg-[#542536] hover:text-[#F2E8D8] transition-colors whitespace-nowrap min-h-[44px]"
-            >
-              <span>Read the Journal</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+              <a
+                href="/blog"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate('blog');
+                }}
+                className="text-sm font-medium text-[#542536] border-b border-[#B28A55] pb-0.5 hover:text-[#3D1926] transition-colors whitespace-nowrap"
+              >
+                Visit the Literary Blog
+              </a>
+              <button
+                type="button"
+                onClick={() => onNavigate('journal')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded border border-[#542536]/25 text-sm font-medium text-[#542536] hover:bg-[#542536] hover:text-[#F2E8D8] transition-colors whitespace-nowrap min-h-[44px]"
+              >
+                <span>Read the Journal</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

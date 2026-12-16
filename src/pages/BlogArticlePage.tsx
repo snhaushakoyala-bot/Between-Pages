@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { BOOKS } from '../data/catalog';
 import type { BlogPost } from '../types/blog';
-import type { Book } from '../types/literary';
+import type { Book, PageRoute } from '../types/literary';
 import { BookCoverPlate, EditorialVignette } from '../components/Artwork';
 
 interface BlogArticlePageProps {
@@ -11,6 +11,7 @@ interface BlogArticlePageProps {
   onBackToBlog: () => void;
   onOpenPost: (slug: string) => void;
   onOpenBook: (book: Book) => void;
+  onNavigate?: (page: PageRoute) => void;
 }
 
 export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
@@ -18,6 +19,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
   onBackToBlog,
   onOpenPost,
   onOpenBook,
+  onNavigate,
 }) => {
   const [imageFailed, setImageFailed] = useState(false);
 
@@ -38,6 +40,13 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
     } else {
       onBackToBlog();
     }
+  };
+
+  const handlePageNav = (e: React.MouseEvent<HTMLAnchorElement>, page: PageRoute) => {
+    if (!onNavigate) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(page);
   };
 
   return (
@@ -215,6 +224,54 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
           </aside>
         )}
 
+        {/* Contextual Internal Links to Bookstore Sections */}
+        <section
+          aria-labelledby="explore-between-pages-heading"
+          className="mt-12 pt-8 border-t border-[#542536]/15 space-y-3"
+        >
+          <h2
+            id="explore-between-pages-heading"
+            className="font-serif text-xl sm:text-2xl font-semibold text-[#542536]"
+          >
+            Continue Exploring Between Pages
+          </h2>
+          <p className="text-sm sm:text-base text-[#2C1D22] leading-relaxed">
+            Browse curated fiction and classic titles on{' '}
+            <a
+              href="/discover"
+              onClick={(e) => handlePageNav(e, 'discover')}
+              className="font-medium text-[#542536] underline decoration-[#B28A55] underline-offset-4 hover:text-[#3D1926]"
+            >
+              Discover the best books to read
+            </a>
+            , read shorter literary essays in{' '}
+            <a
+              href="/journal"
+              onClick={(e) => handlePageNav(e, 'journal')}
+              className="font-medium text-[#542536] underline decoration-[#B28A55] underline-offset-4 hover:text-[#3D1926]"
+            >
+              Between the Lines Reading Journal
+            </a>
+            , or join fellow book lovers in{' '}
+            <a
+              href="/readers-corner"
+              onClick={(e) => handlePageNav(e, 'readers-corner')}
+              className="font-medium text-[#542536] underline decoration-[#B28A55] underline-offset-4 hover:text-[#3D1926]"
+            >
+              Reader’s Corner reading community
+            </a>
+            . Have a favourite title to suggest?{' '}
+            <a
+              href="/contact"
+              onClick={(e) => handlePageNav(e, 'contact')}
+              className="font-medium text-[#542536] underline decoration-[#B28A55] underline-offset-4 hover:text-[#3D1926]"
+            >
+              Send a note to our editorial desk
+            </a>
+            .
+          </p>
+        </section>
+
         {/* Previous / Next Article Links */}
         {(prevPost || nextPost) && (
           <nav
@@ -301,8 +358,10 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
                   onClick={(e) => handleBlogNav(e, other.slug)}
                   className="self-start inline-flex items-center gap-1.5 text-sm font-medium text-[#542536] hover:underline"
                 >
-                  <span>Read More</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>
+                    Read article<span className="sr-only">: {other.title}</span>
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </article>
             ))}

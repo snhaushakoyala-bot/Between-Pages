@@ -105,25 +105,45 @@ export const OurStoryPage: React.FC<OurStoryPageProps> = ({ onNavigate }) => {
               Pull up a chair at our reading table.
             </h2>
             <p className="text-sm text-[#F2E8D8]/85 leading-relaxed">
-              Browse this week’s curated stacks or share a story about a book that stayed with you.
+              Browse this week’s curated stacks, explore long-form essays in our{' '}
+              <a
+                href="/blog"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate('blog');
+                }}
+                className="underline decoration-[#E2C391] underline-offset-4 hover:text-[#E2C391]"
+              >
+                Literary Blog
+              </a>
+              , or share a story about a book that stayed with you.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigate('discover')}
+            <a
+              href="/discover"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                onNavigate('discover');
+              }}
               className="inline-flex items-center gap-2 px-5 py-3 rounded bg-[#B28A55] text-[#2C1D22] text-sm font-medium hover:bg-[#C9A36E] transition-colors min-h-[44px]"
             >
-              <span>Explore Discover</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('readers-corner')}
+              <span>Explore curated books</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href="/readers-corner"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                onNavigate('readers-corner');
+              }}
               className="inline-flex items-center gap-2 px-5 py-3 rounded border border-[#F2E8D8]/35 text-[#F2E8D8] text-sm font-medium hover:bg-[#F2E8D8]/10 transition-colors min-h-[44px]"
             >
-              <span>Reader’s Corner</span>
-            </button>
+              <span>Join Reader’s Corner</span>
+            </a>
           </div>
         </div>
       </section>

@@ -8,9 +8,10 @@ interface BlogListPageProps {
   onOpenPost: (slug: string) => void;
 }
 
-const BlogCoverImage: React.FC<{ post: BlogPost; className?: string }> = ({
+const BlogCoverImage: React.FC<{ post: BlogPost; className?: string; lazy?: boolean }> = ({
   post,
   className = '',
+  lazy = false,
 }) => {
   const [failed, setFailed] = useState(false);
 
@@ -31,6 +32,8 @@ const BlogCoverImage: React.FC<{ post: BlogPost; className?: string }> = ({
     <img
       src={post.coverImage}
       alt={post.coverAlt}
+      loading={lazy ? 'lazy' : undefined}
+      decoding={lazy ? 'async' : undefined}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={`w-full h-full object-cover ${className}`}
@@ -114,8 +117,10 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onOpenPost }) => {
                   onClick={(e) => handleLinkClick(e, leadPost.slug)}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#542536] text-[#F2E8D8] text-sm font-medium hover:bg-[#3D1926] transition-colors min-h-[44px] whitespace-nowrap"
                 >
-                  <span>Read More</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>
+                    Read full guide<span className="sr-only">: {leadPost.title}</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -149,6 +154,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onOpenPost }) => {
                 >
                   <BlogCoverImage
                     post={post}
+                    lazy
                     className="transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 </a>
@@ -183,8 +189,10 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onOpenPost }) => {
                       onClick={(e) => handleLinkClick(e, post.slug)}
                       className="inline-flex items-center gap-1.5 text-sm font-medium text-[#542536] border-b border-[#B28A55] pb-0.5 hover:text-[#3D1926] transition-colors whitespace-nowrap"
                     >
-                      <span>Read More</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <span>
+                        Read article<span className="sr-only">: {post.title}</span>
+                      </span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </a>
                   </div>
                 </div>

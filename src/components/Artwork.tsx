@@ -337,7 +337,7 @@ export const BookCoverPlate: React.FC<BookCoverPlateProps> = ({
       className={`relative aspect-[3/4] w-full overflow-hidden select-none shadow-[0_10px_24px_rgba(44,29,34,0.16)] transition-transform duration-300 ${className}`}
       style={{ backgroundColor: bg, color: text }}
       role="img"
-      aria-label={`Book cover for ${book.title} by ${book.author}`}
+      aria-label={`Book cover for ${book.title} by ${book.author}, ${book.genre}`}
     >
       {/* Subtle spine crease */}
       <div

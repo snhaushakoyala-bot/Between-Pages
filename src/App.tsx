@@ -439,6 +439,7 @@ export default function App() {
               onBackToBlog={() => navigate('blog')}
               onOpenPost={handleOpenBlogPost}
               onOpenBook={setActiveBook}
+              onNavigate={navigate}
             />
           ) : (
             <section className="bg-[#FAF5EC] min-h-[60vh] flex items-center justify-center px-4 sm:px-8 py-20">
